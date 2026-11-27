@@ -27,7 +27,7 @@ client = skye.provider("openai")  # the key from OPENAI_API_KEY; or api_key="sk-
 
 response = client.complete(
     messages=[UserMessage(content="What is the capital of France?")],
-    model="gpt-4o-mini",
+    model="gpt-4.1-mini",
     temperature=0.7,
     max_tokens=100,
 )

@@ -51,7 +51,7 @@ import skye
 from skye import UserMessage
 
 client = skye.provider("openai", api_key="sk-...")
-response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4o-mini")
+response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4.1-mini")
 print(response.content)
 ```
 
@@ -59,7 +59,7 @@ The same router, in `.skye`:
 
 ```skye
 router "app" {
-  route "chat" = ["openai/gpt-4o-mini", "anthropic/claude-haiku"]   # the first is primary, the rest are fallbacks
+  route "chat" = ["openai/gpt-4.1-mini", "anthropic/claude-haiku"]   # the first is primary, the rest are fallbacks
 }
 ```
 

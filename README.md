@@ -29,7 +29,7 @@ import skye
 from skye import UserMessage
 
 client = skye.provider("openai")  # the key from OPENAI_API_KEY
-response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4o-mini")
+response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4.1-mini")
 print(response.content)
 ```
 
@@ -67,8 +67,7 @@ Provider calls go over REST with the standard library and AWS requests are signe
 
 ## Roadmap
 
-Agents, memory, safety filters (`guard`), policies, observability, a tool gateway, teams and flows are specified in
-[`.kiro/specs/`](https://github.com/ggiallo28/skye/tree/main/.kiro/specs) and have no released code yet. Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
+Agents, memory, safety filters (`guard`), policies, observability, a tool gateway, teams and flows are specified and have no released code yet. Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
 
 ## Examples
 
@@ -104,7 +103,6 @@ The documentation is online at **[skye.readthedocs.io](https://skye.readthedocs.
 | Understand the design | [Architecture](https://skye.readthedocs.io/en/latest/concepts/architecture/), [Serverless first](https://skye.readthedocs.io/en/latest/concepts/serverless-first/) |
 | See what is planned | [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/) |
 
-How the project is specified: the requirements, the design and the decisions are in `.kiro/steering/` (`10-requirements.md`, `11-design.md`, `12-decisions.md`) and the per-component specs in `.kiro/specs/`.
 
 ## Contributing
 
