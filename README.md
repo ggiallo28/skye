@@ -35,6 +35,22 @@ print(response.content)
 
 The same line works for `"anthropic"`, `"bedrock"`, `"azure"` and `"google"`, each with its standard key variable.
 
+## How it compares
+Measured on 2026-11-27 with [`scripts/compare_footprint.py`](https://github.com/ggiallo28/skye/blob/main/scripts/compare_footprint.py): a clean virtual environment per row, Python 3.13 on macOS arm64, packages from PyPI. Import time is the mean of 5 runs, each in a fresh interpreter (an empty interpreter takes 20 ms). Run the script to repeat it on your machine.
+
+| Package | Version | Third-party dependencies | Installed size | Import time |
+|---|---|---|---|---|
+| skyeai | 0.3.1 | 0 | 1.9 MB | 56 ms (`import skye`) |
+| litellm | 1.111.0 | 59 | 221.4 MB | 2202 ms (`import litellm`) |
+| langchain | 1.5.2 | 38 | 28.7 MB | 18 ms (`import langchain`) |
+| langchain + langchain-openai | 1.5.2 + 1.8.5 | 42 | 44.1 MB | 611 ms (`from langchain_openai import ChatOpenAI`) |
+
+`import langchain` loads almost nothing; the provider package is what you import to call a model, so the last row is the comparable one.
+
+- **Skye**: when the size of the package and the cold start matter, as on AWS Lambda, and you want one client for several providers without third-party libraries.
+- **LiteLLM**: when you need the widest list of providers and features (a proxy server, many integrations) and a large install is acceptable.
+- **LangChain**: when you build chains, retrievers or agents on its ecosystem of integrations and tooling.
+
 ## On AWS Lambda
 
 [`examples/serverless/lambda_zip`](https://github.com/ggiallo28/skye/tree/main/examples/serverless/lambda_zip) is a complete function: `handler.py` calls Bedrock with the
