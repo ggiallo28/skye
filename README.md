@@ -21,19 +21,19 @@ A GenAI library for Python with no third-party dependencies: one client for Open
 
 ```bash
 pip install skyeai
-export OPENAI_API_KEY=sk-...
+export AWS_REGION=us-east-1   # and AWS credentials: a profile, environment variables or a role
 ```
 
 ```python
 import skye
 from skye import UserMessage
 
-client = skye.provider("openai")  # the key from OPENAI_API_KEY
-response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4.1-mini")
+client = skye.provider("bedrock")  # credentials and region from the AWS environment
+response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-5-20250929-v1:0")
 print(response.content)
 ```
 
-The same line works for `"anthropic"`, `"bedrock"`, `"azure"` and `"google"`, each with its standard key variable.
+The model must be enabled for your account in the Bedrock console. The same call works for `"openai"`, `"anthropic"`, `"azure"` and `"google"`, each with its standard key variable (for example `OPENAI_API_KEY`).
 
 ## How it compares
 Measured on 2026-11-27 with [`scripts/compare_footprint.py`](https://github.com/ggiallo28/skye/blob/main/scripts/compare_footprint.py): a clean virtual environment per row, Python 3.13 on macOS arm64, packages from PyPI. Import time is the mean of 5 runs, each in a fresh interpreter (an empty interpreter takes 20 ms). Run the script to repeat it on your machine.
