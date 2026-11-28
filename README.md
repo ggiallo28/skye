@@ -6,7 +6,7 @@
 
 **I am sick of installing a pile of dependencies I never use every time I need a generative AI framework. So I wrote one with none.**
 
-A GenAI library for Python with no third-party dependencies: one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
+A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself. It has one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
 
 **[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [PyPI](https://pypi.org/project/skyeai/)
 
