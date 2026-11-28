@@ -150,24 +150,31 @@ def baseline_ms(python_version: str, runs: int, workdir: Path) -> float:
 def table(results: list[Result], baseline: float, date: str, python_version: str) -> str:
     """Render the results as a Markdown table, with a line for the context of the measure."""
     lines = [
-        "| Package | Version | Dependencies | Installed size | Import time | Statement timed |",
-        "|---|---|---|---|---|---|",
+        "| Package | Version | Dependencies | Installed size | Import time "
+        "| Above an empty interpreter | Statement timed |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in results:
         versions = ", ".join(f"{n} {v}" for n, v in r.versions.items()) or "-"
         if r.error is not None:
-            lines.append(f"| {r.label} | {versions} | failed | failed | failed | `{r.statement}` |")
+            lines.append(
+                f"| {r.label} | {versions} | failed | failed | failed | failed | `{r.statement}` |"
+            )
             continue
         assert r.size_bytes is not None and r.import_ms_mean is not None
+        extra = r.import_ms_mean - baseline
+        above = f"{extra:.0f} ms" if extra >= 1 else "within noise"
         lines.append(
             f"| {r.label} | {versions} | {r.dependencies} | {r.size_bytes / 1e6:.1f} MB "
-            f"| {r.import_ms_mean:.0f} ms | `{r.statement}` |"
+            f"| {r.import_ms_mean:.0f} ms | {above} | `{r.statement}` |"
         )
     lines.append("")
     lines.append(
         f"Measured on {date} with Python {python_version} on "
         f"{platform.system()} {platform.machine()}. Import time is the mean of "
-        f"fresh-interpreter runs; an empty interpreter takes {baseline:.0f} ms."
+        f"fresh-interpreter runs; an empty interpreter takes {baseline:.0f} ms. "
+        '"Above an empty interpreter" is the difference of the two; a value under 1 ms '
+        "is within the noise of the measure."
     )
     return "\n".join(lines)
 
