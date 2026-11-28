@@ -3,6 +3,13 @@
 All notable changes to Skye are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- A "How it compares" table in the README with the dependencies, installed size and import time of Skye, LiteLLM and LangChain, and `scripts/compare_footprint.py` to repeat the measure.
+- `keywords` in the package metadata, for the search on PyPI.
+- A security policy (`SECURITY.md`): report a vulnerability privately through GitHub Security Advisories.
+### Changed
+- One description for the package on PyPI and for the README.
+- The Quick start and the first-call page use a Bedrock model.
 
 ## [0.3.1] - 2026-11-13
 
