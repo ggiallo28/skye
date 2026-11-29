@@ -238,9 +238,7 @@ def test_a_provider_without_a_profile_has_none_and_does_not_drop_one():
 @pytest.fixture
 def lazy_module(tmp_path, monkeypatch):
     """A module that records that it was imported, and never is until a name is looked up."""
-    (tmp_path / "lazy_plugin_target.py").write_text(
-        textwrap.dedent(
-            """
+    source = """
             IMPORTED = True
 
             class Backend:
@@ -250,9 +248,7 @@ def lazy_module(tmp_path, monkeypatch):
                 class Inner:
                     pass
             """
-        ),
-        encoding="utf-8",
-    )
+    (tmp_path / "lazy_plugin_target.py").write_text(textwrap.dedent(source), encoding="utf-8")
     monkeypatch.syspath_prepend(str(tmp_path))
     sys.modules.pop("lazy_plugin_target", None)
     yield "lazy_plugin_target"
@@ -356,9 +352,7 @@ def test_a_private_registrar_leaves_the_default_untouched():
 def builtin_modules(tmp_path, monkeypatch):
     """Two fake owner modules that count how often their ``register`` runs, and a helper to add
     more."""
-    (tmp_path / "fake_owner_a.py").write_text(
-        textwrap.dedent(
-            """
+    source = """
             CALLS = []
 
             def register(registrar):
@@ -368,9 +362,7 @@ def builtin_modules(tmp_path, monkeypatch):
 
             class Backend: ...
             """
-        ),
-        encoding="utf-8",
-    )
+    (tmp_path / "fake_owner_a.py").write_text(textwrap.dedent(source), encoding="utf-8")
     (tmp_path / "fake_owner_b.py").write_text(
         "CALLS = []\n\ndef register(registrar):\n    CALLS.append(1)\n    "
         "registrar.tokenizer('tok', 'fake_owner_a:Backend')\n",

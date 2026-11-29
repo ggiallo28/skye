@@ -73,8 +73,7 @@ def test_a_minimal_profile_needs_only_a_name():
 
 
 def test_a_full_profile_is_read_field_by_field():
-    data = tomllib.loads(
-        """
+    text = """
         name = "acme"
         api_key_variables = ["ACME_API_KEY", "ACME_KEY"]
         default_api_base = "https://api.acme.example/v1"
@@ -97,7 +96,7 @@ def test_a_full_profile_is_read_field_by_field():
         [models."acme-1".info]
         supports_structured_output = true
         """
-    )
+    data = tomllib.loads(text)
     profile = profile_from_mapping(data)
     assert profile.api_key_variables == ("ACME_API_KEY", "ACME_KEY")
     assert profile.default_api_base == "https://api.acme.example/v1"
