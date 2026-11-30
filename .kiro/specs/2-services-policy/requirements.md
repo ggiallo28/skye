@@ -8,7 +8,7 @@ previous_name: policy-engine
 
 ## Introduction
 
-The Policy Engine decides whether a principal may perform an action on a resource. Its model is inspired by Cedar, the authorization language from AWS: rules are permit or forbid statements over a principal, an action, a resource and a context. Anything that is not permitted is denied, and a forbid always wins. Skye implements a small subset of that model in pure Python with no dependency, so it fits in a Lambda package and can run inside the Gateway, the agent loop and the model router.
+The Policy Engine decides whether a principal may perform an action on a resource. Rules are permit or forbid statements over a principal, an action, a resource and a context. Anything that is not permitted is denied, and a forbid always wins. Skye implements this small model in pure Python with no dependency, and does not follow Cedar or promise compatibility with it (D125), so it fits in a Lambda package and can run inside the Gateway, the agent loop and the model router.
 
 Status: requirements draft, to be reviewed before design. Items marked OPEN are decisions for the owner.
 
@@ -134,9 +134,9 @@ The requirements themselves live in `.kiro/steering/10-requirements.md`; each re
 1. THE spec SHALL realize Requirement 38.1 of #[[file:.kiro/steering/10-requirements.md]].
 2. THE spec SHALL realize Requirement 38.2 of #[[file:.kiro/steering/10-requirements.md]].
 
-### Requirement 12: Cedar alignment
+### Requirement 12: Decision rules and tests
 
-**User Story:** As a security owner, I want to move to Cedar later without rewriting policies, so that today's choice does not lock me in.
+**User Story:** As a security owner, I want the decision rules written down and tested, so that a policy means the same thing in every place that asks for a decision.
 
 #### Acceptance Criteria
 
