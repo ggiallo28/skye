@@ -191,7 +191,8 @@ def generate_schema(model: type) -> dict[str, Any]:
     if inspect.isclass(model) and dataclasses.is_dataclass(model):
         return json_schema(model)
 
-    if not (inspect.isclass(model) and callable(getattr(model, "model_json_schema", None))):
+    method = getattr(model, "model_json_schema", None) if inspect.isclass(model) else None
+    if not callable(method):
         raise ValidationError(
             f"Expected a dataclass or a class with model_json_schema, got {type(model).__name__}",
             field="model_type",
@@ -199,7 +200,7 @@ def generate_schema(model: type) -> dict[str, Any]:
         )
 
     try:
-        schema: dict[str, Any] = model.model_json_schema()
+        schema: dict[str, Any] = method()
         return schema
     except Exception as e:
         raise ValidationError(
