@@ -6,7 +6,7 @@
 
 **I am sick of installing a pile of dependencies I never use every time I need a generative AI framework. So I wrote one with none.**
 
-A GenAI library for Python with no third-party dependencies: one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
+A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself. It has one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
 
 **[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [PyPI](https://pypi.org/project/skyeai/)
 
@@ -21,19 +21,35 @@ A GenAI library for Python with no third-party dependencies: one client for Open
 
 ```bash
 pip install skyeai
-export OPENAI_API_KEY=sk-...
+export AWS_REGION=us-east-1   # and AWS credentials: a profile, environment variables or a role
 ```
 
 ```python
 import skye
 from skye import UserMessage
 
-client = skye.provider("openai")  # the key from OPENAI_API_KEY
-response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4o-mini")
+client = skye.provider("bedrock")  # credentials and region from the AWS environment
+response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-5-20250929-v1:0")
 print(response.content)
 ```
 
-The same line works for `"anthropic"`, `"bedrock"`, `"azure"` and `"google"`, each with its standard key variable.
+The model must be enabled for your account in the Bedrock console. The same call works for `"openai"`, `"anthropic"`, `"azure"` and `"google"`, each with its standard key variable (for example `OPENAI_API_KEY`).
+
+## How it compares
+Measured on 2026-11-28 with [`scripts/compare_footprint.py`](https://github.com/ggiallo28/skye/blob/main/scripts/compare_footprint.py): a clean virtual environment per row, Python 3.13 on macOS arm64, packages from PyPI. Import time is the mean of 5 runs, each in a fresh interpreter (an empty interpreter takes 16 ms; the last column subtracts it, and a few milliseconds are close to the noise of the measure). Run the script to repeat it on your machine.
+
+| Package | Version | Third-party dependencies | Installed size | Import time | Above an empty interpreter |
+|---|---|---|---|---|---|
+| skyeai | 0.3.1 | 0 | 1.9 MB | 39 ms (`import skye`) | 23 ms |
+| litellm | 1.111.0 | 59 | 221.4 MB | 2224 ms (`import litellm`) | 2208 ms |
+| langchain | 1.5.2 | 38 | 28.7 MB | 19 ms (`import langchain`) | 3 ms |
+| langchain + langchain-openai | 1.5.2 + 1.8.5 | 42 | 44.1 MB | 682 ms (`from langchain_openai import ChatOpenAI`) | 666 ms |
+
+`import langchain` loads almost nothing; the provider package is what you import to call a model, so the last row is the comparable one.
+
+- **Skye**: when the size of the package and the cold start matter, as on AWS Lambda, and you want one client for several providers without third-party libraries.
+- **LiteLLM**: when you need the widest list of providers and features (a proxy server, many integrations) and a large install is acceptable.
+- **LangChain**: when you build chains, retrievers or agents on its ecosystem of integrations and tooling.
 
 ## On AWS Lambda
 
@@ -67,8 +83,7 @@ Provider calls go over REST with the standard library and AWS requests are signe
 
 ## Roadmap
 
-Agents, memory, safety filters (`guard`), policies, observability, a tool gateway, teams and flows are specified in
-[`.kiro/specs/`](https://github.com/ggiallo28/skye/tree/main/.kiro/specs) and have no released code yet. Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
+Agents, memory, safety filters (`guard`), policies, observability, a tool gateway, teams and flows are specified and have no released code yet. Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
 
 ## Examples
 
@@ -104,7 +119,6 @@ The documentation is online at **[skye.readthedocs.io](https://skye.readthedocs.
 | Understand the design | [Architecture](https://skye.readthedocs.io/en/latest/concepts/architecture/), [Serverless first](https://skye.readthedocs.io/en/latest/concepts/serverless-first/) |
 | See what is planned | [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/) |
 
-How the project is specified: the requirements, the design and the decisions are in `.kiro/steering/` (`10-requirements.md`, `11-design.md`, `12-decisions.md`) and the per-component specs in `.kiro/specs/`.
 
 ## Contributing
 

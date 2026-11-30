@@ -29,6 +29,7 @@ A budget only goes down. Raising one needs a reason in the pull request and a re
 ## Specs
 
 Design work is spec driven, with Kiro. Requirements, design and tasks for each feature live in `.kiro/specs/`, and project-wide rules in `.kiro/steering/`. For a new feature, add or update the spec in the same pull request.
+How the project is specified: the requirements, the design and the decisions are in [`.kiro/steering/`](.kiro/steering/) (`10-requirements.md`, `11-design.md`, `12-decisions.md`) and the per-component specs in [`.kiro/specs/`](.kiro/specs/). The components that are specified and have no released code yet (agents, memory, `guard`, policies, observability, a tool gateway, teams and flows) are listed in the [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
 
 ## Built-in vs external library
 

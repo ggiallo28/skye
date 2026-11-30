@@ -1,11 +1,26 @@
 [project]
 name = "skyeai"
 version = "0.3.1"
-description = "Modular GenAI library with optional extras for building AI agents and intelligent applications"
+description = "A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Gianluigi Mucciolo"}]
 requires-python = ">=3.11"
+keywords = [
+    "openai",
+    "anthropic",
+    "bedrock",
+    "llm",
+    "llm-client",
+    "llm-router",
+    "fallback",
+    "genai",
+    "mcp",
+    "aws-lambda",
+    "serverless",
+    "zero-dependency",
+    "litellm-alternative",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
