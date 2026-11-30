@@ -3,10 +3,10 @@
 ## Overview
 Milestones in build order for the `policy` component (codename isobar): the model and the evaluation first, then entities, loading and
 validation, the authorizer integration and modes, policy sets with sources and cache, audit and metrics, and finally packaging,
-budgets and the Cedar alignment. Status is judged from the code in `src/skye/policy` (a placeholder that raises `ImportError`, D40)
+budgets and the decision rules. Status is judged from the code in `src/skye/policy` (a placeholder that raises `ImportError`, D40)
 and from the Port in `src/skye/base/interfaces/authorizer.py`, which exists with `Decision`; nothing else is built, so every task is
 open. Each task cites the steering requirement numbers it satisfies (`Requirement N.k` of `10-requirements.md`) or the decision it
-honors. Task IDs cited from other documents are `policy:N.k`. Open decisions O9 and O10 stay open: a task that depends on one says so
+honors. Task IDs cited from other documents are `policy:N.k`. Open decision O10 stays open (O9 is taken, D125; there is no task 3.6 any more): a task that depends on one says so
 and is built only as far as the decision allows.
 
 ## Tasks
@@ -36,9 +36,6 @@ and is built only as far as the decision allows.
     - _Requirements: 36.6_
   - [ ] 3.5 `PolicySchema` of entity types, actions and attributes given as data (a tool is an action; the caller builds it from the capability registry); reject the whole set at load time for an unknown action or attribute
     - _Requirements: 36.8, 36.9_
-  - [ ]* 3.6 Cedar-like text syntax in `loader.py`, after the owner settles the first-release scope
-    - Note: blocked on open decision O9; not started until it is settled.
-    - _Requirements: 36.5; O9_
 
 - [ ] 4. Authorizer integration and modes
   - [ ] 4.1 `PolicyEngine` satisfies `AuthorizerInterface`: `authorize` forwards to `decide` with an empty context; an unknown principal, action or resource is `forbid`; a malformed identifier raises
@@ -62,14 +59,14 @@ and is built only as far as the decision allows.
   - [ ] 6.2 Counters for allow, deny and error through the `observer` Port of `base`; skipped when no observer is configured
     - _Requirements: 37.8_
 
-- [ ] 7. Packaging, budgets and Cedar alignment
+- [ ] 7. Packaging, budgets and decision rules
   - [ ] 7.1 No third-party import at module level; confirm the import-matrix and the standard-library-only checks pass for `policy`
     - _Requirements: 38.1, 2.2_
   - [ ] 7.2 Entry in `budgets.toml` for import time and an evaluation-time limit for a typical policy set; values from the owner (O10), measured first
     - _Requirements: 38.2; O10_
-  - [ ] 7.3 Document in `docs/policy/` which parts of Cedar are implemented and which are left out; keep permit, forbid, scope and condition semantics identical to Cedar for the parts implemented
+  - [ ] 7.3 Document in `docs/policy/` the decision rules: permit and forbid over principal, action, resource and context, default deny, forbid overrides permit; the same rules in every caller
     - _Requirements: 38.3, 38.4_
-  - [ ] 7.4 Conformance cases written from the Cedar documentation, each citing its page; replace them with an official suite if O9 finds one with a compatible licence
-    - _Requirements: 38.5; O9_
+  - [ ] 7.4 Conformance cases written by hand, each with the request and the expected decision stated in the test
+    - _Requirements: 38.5_
   - [ ] 7.5 Unit tests for the cases listed in the testing strategy of `design.md`, including the eight correctness properties
     - _Requirements: 35, 36, 37_

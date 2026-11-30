@@ -9,7 +9,7 @@ Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUC
 - Write the code yourself, or take it from a source whose licence allows it.
 - Do not copy code from another project without adding its licence and attribution (a `NOTICE` or `THIRD_PARTY_NOTICES` file, and a comment at the copied code). Ideas and public API shapes are free; code and documentation text are not.
 - Never copy from the `enterprise/` directory of LiteLLM: it is under a separate commercial licence.
-- Skye is inspired by LangChain, LiteLLM, Pydantic, Cedar, Strands and Amazon Bedrock AgentCore Gateway. "Inspired" means ideas only. Do not use "AgentCore" in a product or module name.
+- Skye is inspired by LangChain, LiteLLM, Pydantic, Strands and Amazon Bedrock AgentCore Gateway. "Inspired" means ideas only. Do not use "AgentCore" in a product or module name.
 - Prompt templates must be written for Skye or carry the licence of their source.
 - Skye is MIT licensed. By contributing you agree that your contribution is released under the same licence.
 

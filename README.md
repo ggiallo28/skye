@@ -127,4 +127,3 @@ Skye AI is inspired by:
 - **LangChain** - For pioneering LLM application frameworks
 - **LiteLLM** - For provider abstraction patterns
 - **Clean Architecture** - For architectural principles
-- **Cedar** - For the policy model (principal, action, resource, context; default deny; forbid overrides permit)

@@ -36,7 +36,7 @@ These components have a design and a spec but no released code. They are not par
 | `agents` | One agent loop, `AgentLoop`, with a hook before and after each operation, and the built-in agent `REACT`; streaming checks at checkpoints; suspend and resume across Lambda invocations; an infinite-context mode and tools written by the agent. See [Agents (preview)](../concepts/agents-preview.md). |
 | `memory` | Conversation and long-term memory (episodic, semantic, procedural, persona, working) behind one Port, with a vector store (Valkey, pgvector) |
 | `guard` | Safety filters and pre-flight checks the runtime uses through a Port |
-| `policy` | A policy engine inspired by [Cedar](https://www.cedarpolicy.com/), in pure Python: `permit` and `forbid` over principal, action and resource, guarding tools, models and memory |
+| `policy` | A policy engine in pure Python: `permit` and `forbid` over principal, action and resource, guarding tools, models and memory |
 | `observe` | Events, logs, metrics and traces behind Ports, for any observability stack |
 | `gateway` | An MCP endpoint over a shared catalogue of tools, with a toolset per operation chosen by hybrid search or a decision model |
 | `teams` | Several units (models, agents, flows, teams) toward one objective |
