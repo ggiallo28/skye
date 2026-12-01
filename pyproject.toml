@@ -73,7 +73,7 @@ redis = ["redis>=5.0"]
 valkey = ["valkey>=6.0"]  # valkey-py, same API as redis-py; preferred by RedisBackend when installed (D102)
 postgres = ["pg8000>=1.30"]  # pure Python, any PostgreSQL
 postgres-asyncpg = ["asyncpg>=0.29"]  # compiled, the fastest PostgreSQL driver
-aws = ["boto3>=1.28"]  # DynamoDB and the RDS Data API outside AWS Lambda (preinstalled in Lambda)
+aws = ["boto3>=1.44.13"]  # DynamoDB and the RDS Data API outside AWS Lambda (preinstalled in Lambda)
 guard = []
 teams = []  # empty extra: a module of the core, no third-party libraries
 flows = []  # empty extra: a module of the core, no third-party libraries
@@ -112,7 +112,7 @@ dev = [
     # This dev group is the single validation home: never a runtime dependency (Requirement 20).
     "openai>=1.0",
     "anthropic>=0.25",
-    "boto3>=1.28",
+    "boto3>=1.44.13",
     "google-cloud-aiplatform>=1.38",
     "fastmcp>=2.0",
     # The library of the optional extra `auth`, so that its RS256 tests run in CI, which syncs without extras.
