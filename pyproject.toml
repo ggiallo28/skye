@@ -69,7 +69,7 @@ mcp = ["fastmcp-slim[client]>=4.0"]  # client only: full fastmcp also pulls the 
 memory = []
 # Store backends: one extra per backend, never per component (decisions D96, D99, D100). In-memory, file and the
 # durable function need none; the RDS Data API driver of PostgreSQL needs only boto3.
-redis = ["redis>=5.0"]
+redis = ["redis>=8.2.0"]
 valkey = ["valkey>=6.0"]  # valkey-py, same API as redis-py; preferred by RedisBackend when installed (D102)
 postgres = ["pg8000>=1.30"]  # pure Python, any PostgreSQL
 postgres-asyncpg = ["asyncpg>=0.29"]  # compiled, the fastest PostgreSQL driver
@@ -87,7 +87,7 @@ providers = ["tiktoken>=0.5"]
 # boto3 is left out of `all`: it is the AWS SDK, preinstalled in AWS Lambda; install `skyeai[aws]` outside it.
 all = [
     "tiktoken>=0.5",
-    "redis>=5.0",
+    "redis>=8.2.0",
     "valkey>=6.0",
     "pg8000>=1.30",
     "asyncpg>=0.29",
