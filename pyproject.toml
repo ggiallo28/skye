@@ -64,7 +64,7 @@ prompts = []  # empty extra: the template engine is standard library
 tools = []  # empty extra: a module of the core, no third-party libraries
 # mcp: fastmcp, the optional full-capability substitute for the built-in stdlib MCP client,
 # chosen only by create_mcp_client(target, impl="fastmcp") (Requirement 21).
-mcp = ["fastmcp-slim[client]>=4.0"]  # client only: full fastmcp also pulls the server stack (pyyaml, watchfiles, websockets, jsonref)
+mcp = ["fastmcp-slim[client]>=4.2.6"]  # client only: full fastmcp also pulls the server stack (pyyaml, watchfiles, websockets, jsonref)
 # memory: no store driver of its own; install the extra of the backend you store in (decision D99).
 memory = []
 # Store backends: one extra per backend, never per component (decisions D96, D99, D100). In-memory, file and the
@@ -91,7 +91,7 @@ all = [
     "valkey>=6.0",
     "pg8000>=1.30",
     "asyncpg>=0.29",
-    "fastmcp-slim[client]>=4.0",
+    "fastmcp-slim[client]>=4.2.6",
     "rsa>=4.9",
 ]
 
