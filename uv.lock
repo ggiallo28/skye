@@ -310,30 +310,30 @@ wheels = [
 
 [[package]]
 name = "boto3"
-version = "1.43.126"
+version = "1.44.13"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "botocore" },
     { name = "jmespath" },
     { name = "s3transfer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/0a/e4f8bc0cfa5822cacfd01d7be0e991faa3405440248d7db338efe11b6daa/boto3-1.43.126.tar.gz", hash = "sha256:5fda4a3dd2782c134a01d1678911962c2860dd8de8cd10bef168ba1507b371a9", size = 112664, upload-time = "2026-11-06T20:48:14.366Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fd/64/0753b9d533f66bbedf49d19e53292010c5e6a3bb9a9cf0aadeea3e6b04aa/boto3-1.44.13.tar.gz", hash = "sha256:879de3341ade5abc796bb5835130882f97a041f24f2bc4ee9bc1febd57cb2552", size = 112746, upload-time = "2026-11-27T20:23:52.264Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1d/e8/52f797a9cb81773c828de5508353a16405666d18f522db08291ca92ecc37/boto3-1.43.126-py3-none-any.whl", hash = "sha256:dd701a973b02a73930e546a6a15d13edbfbedc3180bb3d55b0a88678c284ccd6", size = 140043, upload-time = "2026-11-06T20:48:11.846Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/97/e5d4a734518c75fdede6c45a54612e73377a04f80888f362652b2c74434e/boto3-1.44.13-py3-none-any.whl", hash = "sha256:c3080e768d338da01228bdb937708a856a1f01d1a31d2ceaf5286a8f647e0624", size = 140173, upload-time = "2026-11-27T20:23:50.784Z" },
 ]
 
 [[package]]
 name = "botocore"
-version = "1.43.127"
+version = "1.44.16"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jmespath" },
     { name = "python-dateutil" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8f/45/b4e606b0f66c11c6bd44e91381aa562c6b4dacf478b97b461a429036a89a/botocore-1.43.127.tar.gz", hash = "sha256:93bae360fb3a6f1b8e36593faa8bbbfa05b19866f7a37e9606a98f13394156f8", size = 16559749, upload-time = "2026-11-09T20:52:12.475Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/fa/fac91f7eeb254fdbc9786d8594ac36a9165fd779624488d5d16d2b8ce17c/botocore-1.44.16.tar.gz", hash = "sha256:a3a74e509c939c9ccb4f9f21ac6492aece27700b41ff8eff7c82f49f9f7cff11", size = 17568968, upload-time = "2026-12-01T03:33:55.654Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/db/bee0401fd3f8cf1e2404044a4e3156dc7e064c2b1fc7162df2d795941cd8/botocore-1.43.127-py3-none-any.whl", hash = "sha256:aa0e3188679a2164a2098a14ea9b59520520cb573aaee9999d852480691e134a", size = 16257630, upload-time = "2026-11-09T20:52:09.488Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/f2/7ef9121f54d1544549258736080f381ef427644b23ed5f4e945c12b073f2/botocore-1.44.16-py3-none-any.whl", hash = "sha256:ce4214fde5f76d3a154284cd9476c31cbaf36d744215bfde31b2b0a5fbcce385", size = 17277375, upload-time = "2026-12-01T03:33:50.211Z" },
 ]
 
 [[package]]
@@ -3169,7 +3169,7 @@ docs = [
 requires-dist = [
     { name = "asyncpg", marker = "extra == 'all'", specifier = ">=0.29" },
     { name = "asyncpg", marker = "extra == 'postgres-asyncpg'", specifier = ">=0.29" },
-    { name = "boto3", marker = "extra == 'aws'", specifier = ">=1.28" },
+    { name = "boto3", marker = "extra == 'aws'", specifier = ">=1.44.13" },
     { name = "fastmcp-slim", extras = ["client"], marker = "extra == 'all'", specifier = ">=4.0" },
     { name = "fastmcp-slim", extras = ["client"], marker = "extra == 'mcp'", specifier = ">=4.0" },
     { name = "pg8000", marker = "extra == 'all'", specifier = ">=1.30" },
@@ -3193,7 +3193,7 @@ provides-extras = ["openai", "anthropic", "bedrock", "google", "cohere", "tokens
 dev = [
     { name = "anthropic", specifier = ">=0.25" },
     { name = "black", specifier = ">=23.0" },
-    { name = "boto3", specifier = ">=1.28" },
+    { name = "boto3", specifier = ">=1.44.13" },
     { name = "fastmcp", specifier = ">=2.0" },
     { name = "google-cloud-aiplatform", specifier = ">=1.38" },
     { name = "httpx", specifier = ">=0.24" },
