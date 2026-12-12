@@ -54,7 +54,7 @@ google = []
 cohere = []
 
 # Exact token counts for gpt-*/o1/o3 models (decision D33); the library falls back to a stdlib estimate when tiktoken is absent.
-tokens = ["tiktoken>=0.5"]
+tokens = ["tiktoken>=0.14.0"]
 
 # Individual components
 # auth: pure-Python RSA for RS256 (Google service-account JWT, Azure certificate assertion).
@@ -80,13 +80,13 @@ flows = []  # empty extra: a module of the core, no third-party libraries
 observe = []  # nothing imports a telemetry library yet; declare it with the code that does
 
 # Convenience bundles
-llm-providers = ["tiktoken>=0.5"]
-embedding-providers = ["tiktoken>=0.5"]
-all-providers = ["tiktoken>=0.5"]
-providers = ["tiktoken>=0.5"]
+llm-providers = ["tiktoken>=0.14.0"]
+embedding-providers = ["tiktoken>=0.14.0"]
+all-providers = ["tiktoken>=0.14.0"]
+providers = ["tiktoken>=0.14.0"]
 # boto3 is left out of `all`: it is the AWS SDK, preinstalled in AWS Lambda; install `skyeai[aws]` outside it.
 all = [
-    "tiktoken>=0.5",
+    "tiktoken>=0.14.0",
     "redis>=5.0",
     "valkey>=6.0",
     "pg8000>=1.30",
