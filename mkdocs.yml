@@ -101,6 +101,7 @@ nav:
       - First router: get-started/first-router.md
       - First .skye file: get-started/first-skye-file.md
       - Deploy on AWS Lambda: get-started/lambda.md
+      - Try Skye and tell us: get-started/feedback.md
   - Guides:
       - guides/index.md
       - Models:

@@ -8,7 +8,7 @@
 
 A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself. It has one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
 
-**[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [PyPI](https://pypi.org/project/skyeai/)
+**[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [Try it and tell us](#try-it-and-tell-us) · [PyPI](https://pypi.org/project/skyeai/)
 
 [![PyPI](https://img.shields.io/pypi/v/skyeai?label=PyPI)](https://pypi.org/project/skyeai/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/downloads/)
@@ -34,6 +34,10 @@ print(response.content)
 ```
 
 The model must be enabled for your account in the Bedrock console. The same call works for `"openai"`, `"anthropic"`, `"azure"` and `"google"`, each with its standard key variable (for example `OPENAI_API_KEY`).
+
+## Try it and tell us
+
+Skye is young and wants to hear from its first users. [Try Skye and tell us](https://skye.readthedocs.io/en/latest/get-started/feedback/) gives three paths of about ten minutes each (a first call, a router with a fallback, a `.skye` file) with a key you already have, and the questions we would like answered. Write what you found in [Discussions](https://github.com/ggiallo28/skye/discussions) or in the [feedback form](https://github.com/ggiallo28/skye/issues/new?template=feedback.yml).
 
 ## How it compares
 Measured on 2026-11-28 with [`scripts/compare_footprint.py`](https://github.com/ggiallo28/skye/blob/main/scripts/compare_footprint.py): a clean virtual environment per row, Python 3.13 on macOS arm64, packages from PyPI. Import time is the mean of 5 runs, each in a fresh interpreter (an empty interpreter takes 16 ms; the last column subtracts it, and a few milliseconds are close to the noise of the measure). Run the script to repeat it on your machine.

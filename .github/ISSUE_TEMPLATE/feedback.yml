@@ -1,0 +1,57 @@
+name: Feedback from a first try
+description: You tried Skye and want to say what worked, what surprised you and where you stopped.
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Skye. The paths and the questions are on the page [Try Skye and tell us](https://skye.readthedocs.io/en/latest/get-started/feedback/). A sentence per field is enough; leave out what you have no opinion on.
+  - type: dropdown
+    id: path
+    attributes:
+      label: What you tried
+      multiple: true
+      options:
+        - A first call (client, streaming, structured output)
+        - A router with a fallback
+        - A .skye file (skye check, skye render)
+        - AWS Lambda
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      placeholder: "OpenAI, Anthropic, Bedrock, Azure OpenAI, Google"
+  - type: textarea
+    id: stopped
+    attributes:
+      label: Where you stopped, and why
+      description: An error, a missing page, a name you could not guess. Write "nowhere" if everything worked.
+    validations:
+      required: true
+  - type: textarea
+    id: surprised
+    attributes:
+      label: What surprised you
+      description: An answer, a default, an error message, an argument you expected and did not find.
+  - type: textarea
+    id: compared
+    attributes:
+      label: What you compared it with
+      description: What you use today (a provider SDK, LiteLLM, LangChain, ...) and what was better or worse here.
+  - type: textarea
+    id: needed
+    attributes:
+      label: What you would need to use it in a real project
+  - type: input
+    id: version
+    attributes:
+      label: Skye version and Python
+      placeholder: "0.4.0 on Python 3.12, macOS 15 (python -c \"import skye; print(skye.__version__)\")"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Remove API keys, tokens and other secrets from anything you paste.

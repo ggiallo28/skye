@@ -48,6 +48,7 @@ Several at once: `pip install "skyeai[valkey,tokens]"`. The full table, with siz
 2. [First router](first-router.md): an alias with a fallback.
 3. [First .skye file](first-skye-file.md): write, check and draw a router.
 4. [Deploy on AWS Lambda](lambda.md): package size, credentials and state.
+5. [Try Skye and tell us](feedback.md): three short paths and where to write what you found.
 
 ## Editor support
 
