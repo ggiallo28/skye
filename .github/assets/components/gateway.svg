@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="gateway">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 140 H250"/><path d="M112 140 a48 48 0 0 1 96 0"/><path d="M160 72 V56"/><path d="M108 96 L96 84"/><path d="M212 96 L224 84"/><path d="M104 164 H216"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">gateway</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">horizon</text>
+<text x="916" y="118" textLength="224" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 3 · runtime</text>
+<text x="827" y="150" textLength="313" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">mcp · a toolset per operation</text>
+</svg>

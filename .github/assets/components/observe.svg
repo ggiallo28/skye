@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="observe">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="160" cy="110" r="60"/><circle cx="160" cy="110" r="30"/><path d="M160 110 L202 68"/><circle cx="188" cy="130" r="5" fill="#e8eaed"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">observe</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">radar</text>
+<text x="902" y="118" textLength="238" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 2 · services</text>
+<text x="794" y="150" textLength="346" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">events · logs · metrics · traces</text>
+</svg>

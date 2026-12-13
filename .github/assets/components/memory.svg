@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="memory">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 50 C150 50 108 106 108 132 a42 42 0 0 0 84 0 C192 106 150 50 150 50 Z"/><path d="M130 136 a20 20 0 0 0 16 18"/><path d="M228 98 c0 0 -15 19 -15 30 a15 15 0 0 0 30 0 c0 -11 -15 -30 -15 -30 Z"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">memory</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">dew</text>
+<text x="902" y="118" textLength="238" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 2 · services</text>
+<text x="902" y="150" textLength="238" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">behind the memory port</text>
+</svg>
