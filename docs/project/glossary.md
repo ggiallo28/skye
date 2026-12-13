@@ -20,7 +20,7 @@ A codename is a small watermark in the Nimbus cloud and weather theme. The plain
 | cirrus | `prompts` | Loaders, role-based messages and templates. |
 | dew | `memory` | Memory implementations behind the memory Port. |
 | halo | `guard` | Safety filters. |
-| isobar | `policy` | Policy engine (Cedar-inspired): authorization decisions. |
+| isobar | `policy` | Policy engine: authorization decisions. |
 | radar | `observe` | Events, logs, metrics and traces. |
 | horizon | `gateway` | MCP gateway with a toolset per operation. |
 | cyclone | `agents` | The agent loop (`AgentLoop`), the built-in agent `REACT` and hooks. |

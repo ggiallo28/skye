@@ -1,11 +1,26 @@
 [project]
 name = "skyeai"
 version = "0.3.1"
-description = "Modular GenAI library with optional extras for building AI agents and intelligent applications"
+description = "A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Gianluigi Mucciolo"}]
 requires-python = ">=3.11"
+keywords = [
+    "openai",
+    "anthropic",
+    "bedrock",
+    "llm",
+    "llm-client",
+    "llm-router",
+    "fallback",
+    "genai",
+    "mcp",
+    "aws-lambda",
+    "serverless",
+    "zero-dependency",
+    "litellm-alternative",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -39,7 +54,7 @@ google = []
 cohere = []
 
 # Exact token counts for gpt-*/o1/o3 models (decision D33); the library falls back to a stdlib estimate when tiktoken is absent.
-tokens = ["tiktoken>=0.5"]
+tokens = ["tiktoken>=0.14.0"]
 
 # Individual components
 # auth: pure-Python RSA for RS256 (Google service-account JWT, Azure certificate assertion).
@@ -58,20 +73,20 @@ redis = ["redis>=5.0"]
 valkey = ["valkey>=6.0"]  # valkey-py, same API as redis-py; preferred by RedisBackend when installed (D102)
 postgres = ["pg8000>=1.30"]  # pure Python, any PostgreSQL
 postgres-asyncpg = ["asyncpg>=0.29"]  # compiled, the fastest PostgreSQL driver
-aws = ["boto3>=1.28"]  # DynamoDB and the RDS Data API outside AWS Lambda (preinstalled in Lambda)
+aws = ["boto3>=1.44.13"]  # DynamoDB and the RDS Data API outside AWS Lambda (preinstalled in Lambda)
 guard = []
 teams = []  # empty extra: a module of the core, no third-party libraries
 flows = []  # empty extra: a module of the core, no third-party libraries
 observe = []  # nothing imports a telemetry library yet; declare it with the code that does
 
 # Convenience bundles
-llm-providers = ["tiktoken>=0.5"]
-embedding-providers = ["tiktoken>=0.5"]
-all-providers = ["tiktoken>=0.5"]
-providers = ["tiktoken>=0.5"]
+llm-providers = ["tiktoken>=0.14.0"]
+embedding-providers = ["tiktoken>=0.14.0"]
+all-providers = ["tiktoken>=0.14.0"]
+providers = ["tiktoken>=0.14.0"]
 # boto3 is left out of `all`: it is the AWS SDK, preinstalled in AWS Lambda; install `skyeai[aws]` outside it.
 all = [
-    "tiktoken>=0.5",
+    "tiktoken>=0.14.0",
     "redis>=5.0",
     "valkey>=6.0",
     "pg8000>=1.30",
@@ -97,14 +112,17 @@ dev = [
     # This dev group is the single validation home: never a runtime dependency (Requirement 20).
     "openai>=1.0",
     "anthropic>=0.25",
-    "boto3>=1.28",
+    "boto3>=1.44.13",
     "google-cloud-aiplatform>=1.38",
     "fastmcp>=2.0",
+    # The library of the optional extra `auth`, so that its RS256 tests run in CI, which syncs without extras.
+    # It used to arrive through google-cloud-aiplatform; the 2.x major no longer pulls it.
+    "rsa>=4.9",
 ]
 docs = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.5",
-    "mkdocstrings[python]>=0.26",  # the Python API reference, from the docstrings (D103)
+    "mkdocstrings[python]>=1.0.8",  # the Python API reference, from the docstrings (D103)
     "mkdocs-git-revision-date-localized-plugin>=1.2",  # page dates from git (D103)
 ]
 

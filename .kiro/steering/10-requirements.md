@@ -493,7 +493,7 @@ Written without the project name (it is being chosen); `<pkg>` is the import pac
 2. THE `policy` component SHALL support principals from IAM identities and from JWT claims, mapped by a configurable function.
 3. THE `policy` component SHALL treat an unknown entity as having no attributes and no parents.
 4. THE `policy` component SHALL load policies from JSON and TOML with the standard library.
-5. THE `policy` component SHALL define a text syntax close to Cedar for the same policies (open decision O9).
+5. THE `policy` component SHALL define no text syntax of its own in the first release: policies are written in JSON and TOML (D125).
 6. IF a policy has an error, THEN THE `policy` component SHALL report it with the policy identifier and the position of the problem.
 7. THE `policy` component SHALL export a policy set to the representation it was loaded from without changing its meaning.
 8. THE `policy` component SHALL validate policies against a schema of entity types, actions and attributes, built from the gateway registry so that every tool is an action.
@@ -514,17 +514,17 @@ Written without the project name (it is being chosen); `<pkg>` is the import pac
 7. THE `policy` component SHALL write one structured JSON log line per decision (principal, action, resource, decision, determining policies, policy set version, latency) and SHALL NOT log context values unless a setting enables it.
 8. THE `policy` component SHALL publish counters for allow, deny and error through the observability module.
 
-### Requirement 38: Policy dependencies and Cedar alignment
+### Requirement 38: Policy dependencies and semantics
 
-**User Story:** As a maintainer and security owner, I want the policy engine to stay light and move to Cedar later without rewriting policies, so that it fits a Lambda package and has a clear upgrade path.
+**User Story:** As a maintainer and security owner, I want the policy engine to stay light and its decision rules to be written down and tested, so that it fits a Lambda package and its decisions are predictable.
 
 #### Acceptance Criteria
 
 1. THE `policy` component SHALL use only the standard library, with no compiled dependency and no third-party import at module level.
 2. THE `policy` component SHALL have an entry in `budgets.toml` for import time and a limit on evaluation time for a typical policy set (values open, O10), and SHALL pass the budget tests.
-3. THE `policy` component SHALL document which parts of Cedar it implements and which it leaves out.
-4. THE `policy` component SHALL keep the permit, forbid, scope and condition semantics identical to Cedar for the parts it implements.
-5. THE `policy` component SHALL be tested with policies and requests whose expected decisions come from the Cedar documentation (availability and licence of an official conformance suite is open, O9).
+3. THE `policy` component SHALL document its decision rules: permit and forbid statements over a principal, an action, a resource and a context, default deny, and forbid overrides permit (D125).
+4. THE `policy` component SHALL apply those rules the same way in every place that asks for a decision, through the one engine.
+5. THE `policy` component SHALL be tested with hand-written policies and requests whose expected decisions are stated in the test.
 
 ### Requirement 39: Agent loop and hook points
 

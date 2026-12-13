@@ -11,7 +11,7 @@ then with `async`/`await`.
 ## What you need
 
 - Skye installed: see [Install](index.md). Every built-in provider is part of the base install; you do not need an extra.
-- A key for one provider, for example `OPENAI_API_KEY`. You can follow the examples without a key: see
+- AWS credentials with access to a Bedrock model, or a key for another provider, for example `OPENAI_API_KEY`. You can follow the examples without a key: see
   [Run the examples offline](#run-the-examples-offline).
 
 ## Create a client and ask a question
@@ -23,11 +23,11 @@ name; the other arguments are its configuration. The client has `complete` for o
 import skye
 from skye import UserMessage
 
-client = skye.provider("openai")  # the key from OPENAI_API_KEY; or api_key="sk-..."
+client = skye.provider("bedrock", region="us-east-1")  # AWS credentials from the environment, a profile or a role
 
 response = client.complete(
     messages=[UserMessage(content="What is the capital of France?")],
-    model="gpt-4o-mini",
+    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
     temperature=0.7,
     max_tokens=100,
 )

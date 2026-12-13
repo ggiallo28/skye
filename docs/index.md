@@ -50,8 +50,8 @@ small language, `.skye`. `pip install skyeai` installs no third-party package, s
 import skye
 from skye import UserMessage
 
-client = skye.provider("openai", api_key="sk-...")
-response = client.complete(messages=[UserMessage(content="Hello!")], model="gpt-4o-mini")
+client = skye.provider("bedrock", region="us-east-1")  # AWS credentials from the environment, a profile or a role
+response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-5-20250929-v1:0")
 print(response.content)
 ```
 

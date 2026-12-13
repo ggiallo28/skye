@@ -4,7 +4,7 @@ Builds on: #[[file:.kiro/steering/11-design.md]] (sections: Layers, Allowed impo
 
 ## Overview
 `policy` is the services layer-2 component (codename isobar). It decides whether a principal may perform an action on a resource,
-with a small subset of the Cedar model: permit and forbid policies over a principal, an action and a resource, optional `when` and
+with its own small model: permit and forbid policies over a principal, an action and a resource, optional `when` and
 `unless` conditions, default deny and forbid wins (Requirement 35). It implements the `AuthorizerInterface` Port of `base`
 (Requirement 37.1), so the gateway, the agent loop, the router and the memory systems use it by injection and never import it
 (Requirement 4.1, D9). It imports only `base` and `models` (`11-design.md`, "Allowed imports"), uses only the standard library and
@@ -26,7 +26,7 @@ policy/
   conditions.py   parse and evaluate when/unless conditions (no loops, functions, I/O or regular expressions)
   entities.py     Entity (id, attributes, parents), EntityProvider (caller-supplied), IAM and JWT principal mapping
   engine.py       PolicyEngine: implements AuthorizerInterface; decide() returns the decision with its determining policy ids
-  loader.py       PolicySet from JSON and TOML (standard library); the text syntax only once O9 is settled
+  loader.py       PolicySet from JSON and TOML (standard library); JSON and TOML only (D125)
   schema.py       PolicySchema (entity types, actions, attributes) and the load-time validation
   sources.py      file, environment variable and external-store sources; cache with a time to live
   audit.py        one structured log line per decision; allow, deny and error counters through the observer Port
@@ -54,8 +54,8 @@ that takes a verified identity string unchanged, and the mapping hook is the rep
 
 ### Representation and validation (Requirement 36.4 to 36.9)
 Policies load from JSON and TOML with `json` and `tomllib` (36.4), and a policy set exports back to the representation it came from
-without changing its meaning (36.7); a round-trip test guards it. The Cedar-like text syntax (36.5) waits for open decision O9: the
-design reserves `loader.py` for it and writes nothing about the grammar. A policy error is reported with the policy identifier and
+without changing its meaning (36.7); a round-trip test guards it. There is no text syntax in the first release (36.5, D125): policies
+are JSON and TOML only. A policy error is reported with the policy identifier and
 the position of the problem, and all errors of a set are reported together (36.6), as the `.skye` loader does.
 
 Validation checks the policies against a `PolicySchema` of entity types, actions and attributes (36.8). The schema is data given to
@@ -102,9 +102,7 @@ Unit tests in `tests/unit/policy/` cover: each scope form, default deny, forbid 
 cannot be evaluated, every allowed condition operator and the forbidden ones (loops, functions, regular expressions rejected),
 unknown entities, JSON and TOML loading and the export round-trip, validation errors with position, log-only mode, cache expiry
 refreshed in the request, the version and hash in the log line, and that no log line holds context values by default. The
-conformance cases (Requirement 38.5) use requests and expected decisions written from the Cedar documentation; whether an official
-suite exists and under which licence is open decision O9, so until then the cases are written by hand and each cites the page it
-comes from. The import-matrix test already guards that `policy` imports only `base` and `models`, and the budget tests guard import
+conformance cases (Requirement 38.5) are hand-written requests with the expected decision stated in each test (D125). The import-matrix test already guards that `policy` imports only `base` and `models`, and the budget tests guard import
 time and the standard-library-only rule.
 
 ## Correctness Properties
@@ -118,7 +116,6 @@ time and the standard-library-only rule.
 8. In `log_only` mode the returned decision is `permit` and the recorded decision is the enforce decision (37.3).
 
 ## Open points (not decided here)
-- **O9** the text syntax in the first release, how much of the Cedar grammar, the compatibility promised and the conformance suite: affects tasks 3.6 and 7.4.
 - **O10** principal mapping from IAM and JWT, cache lifetime, evaluation time limit and the budget values: affects tasks 3.2, 5.2 and 7.2.
 - Whether the authorizer Port gains a `context` argument (Requirement 4.2 and 37.1 differ): a steering change comes first.
 - Whether the external store goes through the `storage` Port or `boto3` directly: confirmed when task 5.1 starts.
