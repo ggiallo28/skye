@@ -1,7 +1,7 @@
 [project]
 name = "skyeai"
 version = "0.4.0"
-description = "An auditable LLM client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency."
+description = "One client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Gianluigi Mucciolo"}]

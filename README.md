@@ -4,11 +4,13 @@
 
 # Skye AI
 
-**An auditable LLM client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency.**
+**One client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency.**
 
-Every package you install runs with your API keys. Skye installs nothing besides itself: the code that calls the providers is about 4,900 lines of standard-library Python (`src/skye/models/plugins/providers/` and `src/skye/models/utilities/`, comments and blank lines left out), small enough to read before you trust it. Each release is built and published from GitHub Actions with a signed provenance attestation, so you can check that the package on PyPI came from this repository. It installs at 1.9 MB and imports in about 20 ms, so it also fits AWS Lambda.
+> I am sick of installing a pile of dependencies I never use every time I need a generative AI framework. So I wrote one with none.
 
-I wrote it because I was sick of installing a pile of dependencies I never use every time I needed to call a model.
+A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself. It has one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
+
+No dependencies also means less to trust: every package you install runs with your API keys, and here the code that calls the providers is about 4,900 lines of standard-library Python (`src/skye/models/plugins/providers/` and `src/skye/models/utilities/`, comments and blank lines left out), small enough to read. Each release is built and published from GitHub Actions with a signed provenance attestation, so you can check that the package on PyPI came from this repository.
 
 **[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [Try it and tell us](#try-it-and-tell-us) · [PyPI](https://pypi.org/project/skyeai/)
 

@@ -5,10 +5,10 @@ status: current
 
 # Skye
 
-**An auditable LLM client, built for serverless.** Skye calls OpenAI, Anthropic, Bedrock, Azure OpenAI and Google through
-adapters written on the standard library, and routes requests across them with fallbacks. `pip install skyeai` installs no
-third-party package: the code that holds your API keys is all in one package, small enough to read, and each release carries a
-provenance attestation that ties it to this repository. The same smallness keeps a Lambda function fast and light.
+**One client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party
+dependency.** Skye calls every provider through adapters written on the standard library and routes requests across them with
+fallbacks. `pip install skyeai` installs no third-party package, so a Lambda function starts fast and stays small, and the code that
+holds your API keys is one package you can read; each release carries a provenance attestation that ties it to this repository.
 
 [Get started](get-started/index.md){ .md-button .md-button--primary }
 [See the guides](guides/index.md){ .md-button }
