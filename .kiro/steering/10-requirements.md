@@ -256,6 +256,9 @@ Written without the project name (it is being chosen); `<pkg>` is the import pac
 2. THE wrapped errors SHALL keep the original message and stack trace, and THE library SHALL log every exception at an appropriate level.
 3. THE library SHALL emit structured log events for every model invocation with request and response details and a correlation ID, and SHALL support a log level per component.
 4. THE library SHALL provide hooks for custom telemetry; WHEN a telemetry plugin is registered, THE library SHALL invoke the hooks for all significant events.
+5. THE errors of the library SHALL be agent friendly: every `SkyeError` SHALL carry, next to its message, instructions for the agent that receives it (what failed, whether trying again can help, and what to do next), so that an agent that gets the error through a tool result or a model call can act on it without a person.
+6. THE developer SHALL be able to add custom instructions to an error, and THE library SHALL deliver them together with its own instructions in the same error, the library's first and the developer's after, so that neither replaces the other.
+7. THE instructions of an error, the library's and the developer's, SHALL be plain text that holds no secret (an API key, a token, a credential), as the message of an error does, and SHALL stay with the error when it is wrapped or turned into a tool result.
 
 ### Requirement 19: Token usage and cost
 
