@@ -15,8 +15,19 @@ All notable changes to Skye are recorded here. The format follows [Keep a Change
 - `keywords` in the package metadata, for the search on PyPI.
 - Five examples of the planned model sizes (decision D121) in `examples/models/`, marked as planned: they fail until the interface is built.
 
+### Fixed
+
+- AWS requests to a model whose id holds a colon (`...-v1:0`, most Bedrock ids) were refused with "the request signature we calculated does not match": the SigV4 signer now encodes the path of the URL once more in the canonical request, as every AWS service but S3 expects. A test compares the signature with the one botocore computes.
+- `temperature` and `top_p` are sent only when you set them. Before, every request carried `temperature=0.7` and `top_p=1.0`, and every active Claude model on Bedrock refused it with HTTP 400 ("`temperature` and `top_p` cannot both be specified"). Left out, the model uses its own default; `CompleteRequest.temperature` and `top_p` are `None` by default.
+- The Quick start, the first-call page, the documentation home and the Bedrock and Lambda examples use Claude Sonnet 4.6 (`us.anthropic.claude-sonnet-4-6`): Claude Sonnet 4.5 is marked Legacy on Bedrock and refuses accounts that have not used it in the last 30 days.
+- AWS credentials: the profile named by `AWS_PROFILE`, and the profile `default` when no profile is named, are now read, as the AWS CLI and boto3 do; before, a profile was read only when passed as `profile_name`. The error when no credentials are found names every way to give them.
+- A failed model call no longer prints a bare "model invocation" line when the application has not configured logging: the `skye` logger has a `NullHandler`, as a library should. The structured events reach any handler the application adds.
+
 ### Changed
 
+- The package is presented as an auditable client: the README, the documentation home and the PyPI description say that the code that holds your keys is one standard-library package you can read, and the README Quick start adds a router with a fallback between two providers.
+- Releases are published with PyPI Trusted Publishing instead of a stored token, and each file carries a provenance attestation (GitHub's, and the PEP 740 one PyPI shows).
+- The roadmap puts the focus on `models`, `router` and `tools`; agents, teams, flows and the gateway are on hold until someone asks for them.
 - The built-in providers, MCP clients and toolkits are laid out by kind inside `plugins` (`models/plugins/providers/`, `tools/plugins/engines/`, `tools/plugins/toolkits/`). The public names and the registered names do not change, and a built-in is still reached by its own name from `plugins`: `from skye.models.plugins import openai`, `from skye.tools.plugins import files, skyemcp`. Two things change for code that used the inner paths: `skye.tools.engines` is gone (its clients are in `skye.tools.plugins`), and a dotted module import needs the full path (`import skye.tools.plugins.toolkits.files`).
 - The lowest versions the extras accept went up: `tokens` needs `tiktoken>=0.14.0`, `redis` needs `redis>=8.2.0`, `mcp` needs `fastmcp-slim[client]>=4.2.8`, `aws` needs `boto3>=1.44.13`.
 - The examples index separates what works today from the components that are specified and not released yet.
