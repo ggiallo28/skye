@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="flows">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 70 C130 70 110 110 160 110 S190 150 244 150"/><path d="M228 136 L248 150 L228 164"/><path d="M84 152 C114 152 126 130 146 114"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">flows</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">stream</text>
+<text x="916" y="118" textLength="224" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 3 · runtime</text>
+<text x="1043" y="150" textLength="97" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">workflows</text>
+</svg>
