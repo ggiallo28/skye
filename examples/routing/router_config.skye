@@ -214,13 +214,13 @@ router "main" {
   route "bedrock-claude" {
     strategy = "latency_based"
     target {
-      model = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+      model = "us.anthropic.claude-sonnet-4-6"
       provider = "bedrock"
       region = "us-east-1"
       metadata = { location = "Virginia" }
     }
     target {
-      model = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+      model = "us.anthropic.claude-sonnet-4-6"
       provider = "bedrock"
       region = "us-west-2"
       metadata = { location = "Oregon" }

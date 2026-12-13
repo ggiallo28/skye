@@ -3,17 +3,36 @@
 All notable changes to Skye are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-13
+
 ### Added
+
+- [Try Skye and tell us](https://skye.readthedocs.io/en/latest/get-started/feedback/): three paths of about ten minutes each (a first call, a router with a fallback, a `.skye` file), the questions we would like answered, and a feedback form among the issue forms. The README links it.
 - A "How it compares" table in the README with the dependencies, installed size and import time of Skye, LiteLLM and LangChain, and `scripts/compare_footprint.py` to repeat the measure.
-- `keywords` in the package metadata, for the search on PyPI.
+- Issue forms (bug report, feature request, feedback), a pull request template and a link to Discussions.
 - A security policy (`SECURITY.md`): report a vulnerability privately through GitHub Security Advisories.
+- `keywords` in the package metadata, for the search on PyPI.
+- Five examples of the planned model sizes (decision D121) in `examples/models/`, marked as planned: they fail until the interface is built.
+
+### Fixed
+
+- AWS requests to a model whose id holds a colon (`...-v1:0`, most Bedrock ids) were refused with "the request signature we calculated does not match": the SigV4 signer now encodes the path of the URL once more in the canonical request, as every AWS service but S3 expects. A test compares the signature with the one botocore computes.
+- `temperature` and `top_p` are sent only when you set them. Before, every request carried `temperature=0.7` and `top_p=1.0`, and every active Claude model on Bedrock refused it with HTTP 400 ("`temperature` and `top_p` cannot both be specified"). Left out, the model uses its own default; `CompleteRequest.temperature` and `top_p` are `None` by default.
+- The Quick start, the first-call page, the documentation home and the Bedrock and Lambda examples use Claude Sonnet 4.6 (`us.anthropic.claude-sonnet-4-6`): Claude Sonnet 4.5 is marked Legacy on Bedrock and refuses accounts that have not used it in the last 30 days.
+- AWS credentials: the profile named by `AWS_PROFILE`, and the profile `default` when no profile is named, are now read, as the AWS CLI and boto3 do; before, a profile was read only when passed as `profile_name`. The error when no credentials are found names every way to give them.
+- A failed model call no longer prints a bare "model invocation" line when the application has not configured logging: the `skye` logger has a `NullHandler`, as a library should. The structured events reach any handler the application adds.
+
 ### Changed
+
+- The README, the documentation home and the PyPI description open with what Skye is: one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency. The README keeps its original lines below it and adds why no dependencies matters for trust: the code that calls the providers is one standard-library package you can read, and each release carries a provenance attestation. The Quick start adds a router with a fallback between two providers.
+- Releases are published with PyPI Trusted Publishing instead of a stored token, and each file carries a provenance attestation (GitHub's, and the PEP 740 one PyPI shows).
+- The roadmap puts the focus on `models`, `router` and `tools`; agents, teams, flows and the gateway are on hold until someone asks for them.
+- The built-in providers, MCP clients and toolkits are laid out by kind inside `plugins` (`models/plugins/providers/`, `tools/plugins/engines/`, `tools/plugins/toolkits/`). The public names and the registered names do not change, and a built-in is still reached by its own name from `plugins`: `from skye.models.plugins import openai`, `from skye.tools.plugins import files, skyemcp`. Two things change for code that used the inner paths: `skye.tools.engines` is gone (its clients are in `skye.tools.plugins`), and a dotted module import needs the full path (`import skye.tools.plugins.toolkits.files`).
+- The lowest versions the extras accept went up: `tokens` needs `tiktoken>=0.14.0`, `redis` needs `redis>=8.2.0`, `mcp` needs `fastmcp-slim[client]>=4.2.8`, `aws` needs `boto3>=1.44.13`.
+- The examples index separates what works today from the components that are specified and not released yet.
 - One description for the package on PyPI and for the README.
 - The Quick start and the first-call page use a Bedrock model.
-
-### Changed
-
-- The built-in providers, MCP clients and toolkits moved one folder down, by kind: `skye.models.plugins.providers.<name>`, `skye.tools.plugins.engines.<name>` and `skye.tools.plugins.toolkits.<name>` (they were `skye.models.plugins.<name>`, `skye.tools.engines.<name>` and `skye.tools.plugins.<name>`). The public names and the registered names do not change; only code that imported these internal paths is affected.
 
 ## [0.3.1] - 2026-11-13
 

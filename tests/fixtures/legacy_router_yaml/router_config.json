@@ -221,7 +221,7 @@
       "alias": "bedrock-claude",
       "targets": [
         {
-          "model": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "model": "us.anthropic.claude-sonnet-4-6",
           "provider": "bedrock",
           "region": "us-east-1",
           "metadata": {
@@ -229,7 +229,7 @@
           }
         },
         {
-          "model": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+          "model": "us.anthropic.claude-sonnet-4-6",
           "provider": "bedrock",
           "region": "us-west-2",
           "metadata": {

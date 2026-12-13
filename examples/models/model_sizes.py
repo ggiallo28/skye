@@ -11,7 +11,7 @@ model it is on each provider, so the provider is chosen in one place and no call
 
     client = skye.provider("openai", models=Size.LARGE)
     client = skye.provider("anthropic", models=Size.LARGE)          # the only line that changes
-    client = skye.provider("bedrock/anthropic", models=Size.LARGE)  # the same family, on AWS
+    client = skye.provider("aws/anthropic", models=Size.LARGE)      # the same provider, through AWS
 
     client.complete(ticket, model=Size.SMALL)    # a simple task
     client.complete(contract, model=Size.XLARGE)  # a hard one
@@ -28,9 +28,9 @@ from skye.exceptions import ConfigurationError, ProviderError
 PROVIDERS = (
     "openai",
     "anthropic",
-    "bedrock/anthropic",
-    "bedrock/openai",
-    "bedrock/amazon",
+    "aws/anthropic",
+    "aws/openai",
+    "aws/amazon",
     "google",
 )
 QUESTION = [UserMessage(content="Name the capital of France in one word.")]
@@ -43,9 +43,9 @@ def show_sizes() -> None:
         row = client.resolve(Size.LARGE)
         print(f"{name:18} LARGE -> {row.model} (since {row.since})")
 
-    # A platform with several families needs the family for a size, and says which ones it has
+    # A cloud alone names no provider: a size then raises, and the error lists its providers
     try:
-        skye.provider("bedrock", models=Size.LARGE, region="eu-west-1").resolve(Size.LARGE)
+        skye.provider("aws", models=Size.LARGE, region="eu-west-1").resolve(Size.LARGE)
     except ConfigurationError as error:
         print("Expected:", error.message)
 

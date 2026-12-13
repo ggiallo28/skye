@@ -181,21 +181,27 @@ class CredentialProvider:
                 env["AWS_WEB_IDENTITY_TOKEN_FILE"],
                 env.get("AWS_ROLE_SESSION_NAME") or self._role_session_name,
             )
-        if not found and self._profile:
-            found = _profile_credentials(self._profile, env) or self._profile_from_config(
-                self._profile, env
-            )
+        # The profile, chosen as the AWS CLI and boto3 choose it: the one passed, else AWS_PROFILE;
+        # a profile named in either must exist. With neither, the profile "default" if it exists.
+        named = self._profile or env.get("AWS_PROFILE")
+        if not found and named:
+            found = _profile_credentials(named, env) or self._profile_from_config(named, env)
             if not found:
                 raise ConfigurationError(
-                    f"AWS profile {self._profile!r} was not found in ~/.aws/credentials or "
+                    f"AWS profile {named!r} was not found in ~/.aws/credentials or "
                     "~/.aws/config, or it has none of static keys, assume-role, web identity or "
                     "SSO settings"
                 )
+        if not found and not named:
+            found = _profile_credentials("default", env) or self._profile_from_config(
+                "default", env
+            )
         found = found or _container_credentials(env) or _imds_credentials()
         if not found:
             raise ConfigurationError(
-                "No AWS credentials found: pass access_key/secret_key, set AWS_ACCESS_KEY_ID and "
-                "AWS_SECRET_ACCESS_KEY, or run with a container or EC2 instance role"
+                "No AWS credentials found: pass access_key/secret_key or profile_name, set "
+                "AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY or AWS_PROFILE, add a default profile "
+                "to ~/.aws/credentials, or run with a container or EC2 instance role"
             )
         return found
 

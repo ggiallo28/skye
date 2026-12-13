@@ -226,7 +226,7 @@ honors.
     - _Requirements: 66.9, 26.3_
 
 - [ ] 21. The single client and the composition
-  - [ ] 21.1 `models/client.py` (`ProviderClient`), returned by `provider(name, **config)`: the name split into platform and family (a `ConfigurationError` that lists the families for a size on a platform with several and none named), `place`, the defaults (`models`, `language_model`, `embedding_model`, `decision_model`), the two dates, `strict`; one slot per kind, built at the first call of that kind; `resolve`, `info`, `assignments`. `provider_type` leaves the function and every caller.
+  - [ ] 21.1 `models/client.py` (`ProviderClient`), returned by `provider(name, **config)`: the name split into platform and family (a `ConfigurationError` that lists the families for a size on a platform with several and none named), `place`, the defaults (`models`, `language_model`, `embedding_model`, `decision_model`), the two dates, `strict`; one slot per kind, built at the first call of that kind; `resolve`, `info`, `assignments`. `provider_type` leaves the function and every caller. The name is `provider` or `cloud/provider` with the clouds `aws`, `azure` and `gcp` mapped to the adapters of today; `bedrock` and `azure` as provider names are refused with an error that names the new form (no backward compatibility), and the examples, the pages and the changelog follow.
     - _Requirements: 67.1, 67.2, 67.3, 67.5, 67.11, 64.9, 9.11, 9.12_
   - [ ] 21.2 `encode` and `aencode` take one text or a list (Property 11); the `VectorEncoder` Port loses the batch methods, and the adapters, the conformance check, the callers in `base` and the components that hold an encoder follow in the same change.
     - _Requirements: 67.4, 25.2, 25.3_
@@ -251,6 +251,16 @@ honors.
   - [ ] 24.3 The size of the new module against the margin of `max_installed_mb`, written in the checkpoint; the budget does not rise.
     - _Requirements: 65.6; D3_
 
+- [ ] 25. Formats and clouds (D124; it does not start before open decision O86 is taken, and it is not part of the checkpoint of 23)
+  - [ ] 25.1 `models/plugins/formats/` and the kind `format`: the two wire-format packages move there from `models/utilities/` as they are (`formats/openai`, `formats/anthropic`) and register under their names; the registrar gains the kind with its conformance check (`check_format`), a profile names its format and a provider with no class of its own is built from it; the names exported by `<pkg>.models` stay, and Requirements 56.9 and 56.10, the layout section of `11-design.md`, the layout tests and the test that keeps an adapter from importing another follow in the same change.
+    - _Requirements: 56.9, 56.10; D124, D110_
+  - [ ] 25.2 A first cloud as a trial, before the kind is fixed: `anthropic` through `gcp` (the address `…/publishers/anthropic/models/{model}:rawPredict` and `:streamRawPredict`, a Google token, the model in the address, `anthropic_version` in the body), written as a layer over the Anthropic format with no copy of it; the number of lines of the layer and what it had to replace are written in the design, and the pages are read again when the task starts.
+    - _Requirements: 59.9, 9.3, 9.10; D124_
+  - [ ] 25.3 What O86 settles, then built: how a user names a cloud, the cloud as a kind of the registrar with its conformance check, what becomes of the provider names of today that are places, and how a plugin adds a provider to a cloud; the placeholders of `plugins/clouds/` become code only here.
+    - _Requirements: 56.9, 67.2; D124_
+  - [ ]* 25.4 (Converse waits for open decision O88: whether it is kept, and for what.) The format of Gemini and Converse taken out of the `google` and `bedrock` adapters into `models/plugins/formats/`, and a maker served in one place only (`amazon`) written as a provider exposed through its cloud.
+    - _Requirements: 9.10; D124_
+
 - [ ] 23. Checkpoint of D121 and D122 (it runs last, after 24)
   - [ ] 23.1 One evidence line for each criterion of Requirements 64 to 67 and for each changed criterion (9.12, 19.1, 19.2, 25.2, 25.3, 26.3, 27.1, 56.10, 59.2, 59.3, 59.10 to 59.13, 60.1): the file or function that realizes it and the test that checks it.
     - _Requirements: 64, 65, 66, 67; D121, D122_
@@ -261,6 +271,7 @@ honors.
 
 - Tasks marked with `*` are optional (tests) and can be skipped for a faster path.
 - Milestones 15 to 23 are decision D121 (Requirements 64 to 67), written on 2026-11-14 after the examples of task 22.2 (D89). They are in build order: the data and its tools, the shapes in `base`, the profiles, the reader, fitting, emulation, the client, the public surface, the checkpoint. The router is not touched: what it may do with sizes is open decision O83.
+- Milestone 25 is decision D124 (the four parts of the component: utilities, and the three kinds formats, providers and clouds). It waits for open decision O86 and moves folders once, together with the clouds; until then the layout is the one of D123.
 - Status reflects the code in `src/skye/models` and `tests/` at migration time, not the former `model-providers` checkboxes.
 - The `models` extra is empty (stdlib REST); `google` declares only its SDK and exact token counting declares only `tiktoken` (design "Extras and budgets"; D25).
 - Done on 2026-11-03: every task except the final checkpoint (10), left for the final verification. Decisions taken on the instruction to implement everything: D33 (extra `tokens`), images as a `UserMessage` field, the Jev wire format as an assumption (7.1). Still open: O8 (gateway selector for Jev), the Google differential case, a live check of the request shapes against the real services.
@@ -282,7 +293,8 @@ honors.
     { "id": 9, "tasks": ["19.2", "19.3", "20.1", "20.2", "24.1", "24.2", "24.3"] },
     { "id": 10, "tasks": ["21.1", "21.2", "21.3", "21.4"] },
     { "id": 11, "tasks": ["22.1", "22.2", "22.3"] },
-    { "id": 12, "tasks": ["23.1", "23.2"] }
+    { "id": 12, "tasks": ["23.1", "23.2"] },
+    { "id": 13, "tasks": ["25.1", "25.2", "25.3", "25.4"] }
   ]
 }
 ```

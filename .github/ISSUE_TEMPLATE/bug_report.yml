@@ -37,7 +37,7 @@ body:
     id: extras
     attributes:
       label: Extras installed
-      placeholder: "for example skyeai[bedrock], or none"
+      placeholder: "for example skyeai[tokens], or none"
   - type: textarea
     id: output
     attributes:

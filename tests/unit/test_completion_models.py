@@ -26,7 +26,7 @@ def test_completion_request():
     assert request.model == "gpt-4"
     assert request.temperature == 0.7
     assert request.max_tokens == 100
-    assert request.top_p == 1.0  # default
+    assert request.top_p is None  # default: not sent, the model decides
     assert request.stream is False  # default
 
     # Test temperature validation

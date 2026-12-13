@@ -4,11 +4,15 @@
 
 # Skye AI
 
-**I am sick of installing a pile of dependencies I never use every time I need a generative AI framework. So I wrote one with none.**
+**One client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with fallbacks between them and no third-party dependency.**
+
+> I am sick of installing a pile of dependencies I never use every time I need a generative AI framework. So I wrote one with none.
 
 A modular Python library for GenAI applications, light enough for serverless and with nothing to install besides itself. It has one client for OpenAI, Anthropic, Bedrock, Azure OpenAI and Google, with routing, fallbacks, tools and state on top, all on the standard library. It installs at 1.9 MB and imports in about 20 ms.
 
-**[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [PyPI](https://pypi.org/project/skyeai/)
+No dependencies also means less to trust: every package you install runs with your API keys, and here the code that calls the providers is about 4,900 lines of standard-library Python (`src/skye/models/plugins/providers/` and `src/skye/models/utilities/`, comments and blank lines left out), small enough to read. Each release is built and published from GitHub Actions with a signed provenance attestation, so you can check that the package on PyPI came from this repository.
+
+**[Documentation](https://skye.readthedocs.io/)** · [Quick start](#quick-start-60-seconds) · [Examples](#examples) · [Try it and tell us](#try-it-and-tell-us) · [PyPI](https://pypi.org/project/skyeai/)
 
 [![PyPI](https://img.shields.io/pypi/v/skyeai?label=PyPI)](https://pypi.org/project/skyeai/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB)](https://www.python.org/downloads/)
@@ -29,11 +33,30 @@ import skye
 from skye import UserMessage
 
 client = skye.provider("bedrock")  # credentials and region from the AWS environment
-response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-6")
 print(response.content)
 ```
 
 The model must be enabled for your account in the Bedrock console. The same call works for `"openai"`, `"anthropic"`, `"azure"` and `"google"`, each with its standard key variable (for example `OPENAI_API_KEY`).
+
+### Two providers, one fallback
+
+The reason to use one client for several providers: your code asks for a name, and when the first model fails the next one answers.
+
+```python
+from skye import UserMessage
+from skye.router import ModelRouter
+
+router = ModelRouter({"fast": ["openai/gpt-4o-mini", "anthropic/claude-haiku-5-5"]})
+response = router.complete(messages=[UserMessage(content="What is 2+2?")], model="fast")
+print(response.content, router.last_serving["provider"], router.last_serving["fallback"])
+```
+
+Each provider reads its key from its standard variable (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`). The same router can live in a `.skye` file: see [First router](https://skye.readthedocs.io/en/latest/get-started/first-router/).
+
+## Try it and tell us
+
+Skye is young and wants to hear from its first users. [Try Skye and tell us](https://skye.readthedocs.io/en/latest/get-started/feedback/) gives three paths of about ten minutes each (a first call, a router with a fallback, a `.skye` file) with a key you already have, and the questions we would like answered. Write what you found in [Discussions](https://github.com/ggiallo28/skye/discussions) or in the [feedback form](https://github.com/ggiallo28/skye/issues/new?template=feedback.yml).
 
 ## How it compares
 Measured on 2026-11-28 with [`scripts/compare_footprint.py`](https://github.com/ggiallo28/skye/blob/main/scripts/compare_footprint.py): a clean virtual environment per row, Python 3.13 on macOS arm64, packages from PyPI. Import time is the mean of 5 runs, each in a fresh interpreter (an empty interpreter takes 16 ms; the last column subtracts it, and a few milliseconds are close to the noise of the measure). Run the script to repeat it on your machine.
@@ -83,7 +106,7 @@ Provider calls go over REST with the standard library and AWS requests are signe
 
 ## Roadmap
 
-Agents, memory, safety filters (`guard`), policies, observability, a tool gateway, teams and flows are specified and have no released code yet. Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
+The focus is `models`, `router` and `tools`: one small client you can audit. Agents, teams, flows and the tool gateway are specified and on hold until someone asks for them; memory, safety filters (`guard`), policies and observability are specified and have no released code yet. If you need one of them, say so in [Discussions](https://github.com/ggiallo28/skye/discussions). Their state: [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
 
 ## Examples
 

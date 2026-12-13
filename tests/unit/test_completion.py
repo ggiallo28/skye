@@ -39,8 +39,8 @@ class TestCompleteRequest:
         request = CompleteRequest(messages=[UserMessage(content="Hello")], model="gpt-4")
         assert len(request.messages) == 1
         assert request.model == "gpt-4"
-        assert request.temperature == 0.7  # Default
-        assert request.top_p == 1.0  # Default
+        assert request.temperature is None  # Default: the model decides
+        assert request.top_p is None  # Default: the model decides
         assert request.stream is False  # Default
 
     def test_completion_request_with_parameters(self):

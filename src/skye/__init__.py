@@ -26,9 +26,15 @@ Example:
     >>> print(response.content)  # doctest: +SKIP
 """
 
-__version__ = "0.3.1"
+__version__ = "0.4.0"
 
+import logging as _logging
 from typing import TYPE_CHECKING, Any, Literal, overload
+
+# A library leaves the output of its logs to the application: with no handler configured, Python
+# would print a bare message such as "model invocation" for every warning. The events are still
+# there for an application that adds a handler.
+_logging.getLogger("skye").addHandler(_logging.NullHandler())
 
 if TYPE_CHECKING:
     # `X as X` is the form a type checker reads as a public re-export (the package ships `py.typed`).

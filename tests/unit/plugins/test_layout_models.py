@@ -58,6 +58,21 @@ def test_a_cloud_placeholder_holds_a_docstring_and_no_code(package):
 
 
 @pytest.mark.parametrize("folder", FOLDERS)
+def test_a_provider_is_reached_by_its_name_from_plugins(folder):
+    """``plugins`` shows the built-ins; ``providers`` is the inner layout (D123)."""
+    door = importlib.import_module("skye.models.plugins")
+    assert getattr(door, folder) is importlib.import_module(
+        f"skye.models.plugins.providers.{folder}"
+    )
+
+
+def test_plugins_has_no_name_that_no_kind_has():
+    door = importlib.import_module("skye.models.plugins")
+    with pytest.raises(AttributeError):
+        door.not_a_provider  # noqa: B018
+
+
+@pytest.mark.parametrize("folder", FOLDERS)
 def test_a_folder_has_its_door_and_only_the_uniform_file_names(folder):
     files = {p.name for p in (ROOT / folder).iterdir() if p.is_file()}
     assert "__init__.py" in files

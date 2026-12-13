@@ -8,7 +8,7 @@ and the dates on each, and pass three objects around the program.
 
 ``skye.providers`` takes one provider for each kind and returns one client::
 
-    client = skye.providers(language="anthropic", embedding="bedrock/amazon", decision="jev")
+    client = skye.providers(language="anthropic", embedding="aws/amazon", decision="jev")
 
 Each of the three takes a name, or a client built with ``skye.provider`` when that provider needs
 something of its own; none is required. What they share is written once (``ProviderDefaults``: the
@@ -36,8 +36,8 @@ DEFAULTS: ProviderDefaults = {
 def build():
     """Anthropic on Bedrock for the language, Amazon for the embeddings, Jev to decide."""
     return skye.providers(
-        language="bedrock/anthropic",
-        embedding=skye.provider("bedrock/amazon", models=Size.SMALL),  # its own size wins
+        language="aws/anthropic",
+        embedding=skye.provider("aws/amazon", models=Size.SMALL),  # its own size wins
         decision="jev",
         **DEFAULTS,
     )

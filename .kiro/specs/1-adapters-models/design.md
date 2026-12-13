@@ -204,7 +204,7 @@ module replaces an image, a document or an audio the model cannot read with one 
 makes one request; with `continue_on_limit=True` the base loops while `finish_reason` is `length`, with the native continuation the
 catalog names or a follow-up message, and writes the count in `requests` (Requirement 66.10).
 
-**The single client.** `provider(name, **config)` returns a `ProviderClient`. It splits the name on the slash, keeps the family, the
+**The single client.** `provider(name, **config)` returns a `ProviderClient`. It splits the name on the slash into a cloud and a provider (the place and the family of the size table), keeps them, the
 `place`, the defaults (`models`, `language_model`, `embedding_model`, `decision_model`), the two dates and `strict`, and holds three
 slots, one per kind, each empty until the first call of that kind: the slot then asks the registrar for the class of that platform
 and kind and builds it with the configuration, so a user of `complete` never imports the embedding adapter (Requirement 67.1). A
@@ -251,6 +251,58 @@ forms of the project rule touches `gateway`, `router` and `guard`. The router an
 spec. A kind `clouds` beside `plugins`, with the maker as the provider and the place as the cloud, is open decision O86: this design
 holds as written until it is taken. How a plugin adds rows for a family on a platform it does not own (`plugins.profile` of Requirement 59.11 merges
 models today, not rows).
+
+### The four parts: utilities, formats, providers, clouds (D124)
+
+The component has four parts, and each uses only the ones before it. This is the layout the work of D121 is built toward; the
+folders of today are those of D123, and nothing moves until a cloud becomes a kind (O86).
+
+```
+models/
+  utilities/              what every adapter needs: network, retries, error mapping, request shaping, credentials
+  plugins/
+    formats/<format>/     how a request and an answer are written: openai, anthropic (later the Gemini format and Converse)
+    providers/<maker>/    the models of one maker: profile.json (which names its format), catalog.json
+    clouds/<cloud>/       where they are called: aws, azure, gcp; a thin layer over the providers that exist
+```
+
+| Part | Holds | Is registered | Today |
+|---|---|---|---|
+| `utilities` | the transport, `retry`, `error_mapping`, the shaping of a request, `credentials` | no | in place |
+| `formats` | the request, the response and the capability code of one wire format | yes, kind `format`, when O86 is taken | the two packages `utilities/openai_compatible` and `utilities/anthropic_compatible`; the Gemini format and Converse are inside the `google` and `bedrock` adapters |
+| `providers` | the profile, the rows of the size table, the parameter table, the catalog of a maker, and the choice of its format | yes, kind `provider` | one folder per platform, some of which stand for a place and carry what a cloud would hold |
+| `clouds` | the address, the credentials and the signature, the name a model has there, which providers the cloud serves | when O86 is taken | empty placeholders |
+
+**A format can be plugged in.** It is a kind of the registrar, registered under a name with its own conformance check, so a
+third party adds one and other plugins use it by name. `utilities` is the only part outside `plugins`: nothing registers it.
+
+**A provider is mostly data.** Its profile names its format (`"format": "openai"`), so a maker whose API is an existing format is
+a data file and no code (Requirement 59.9 has this today with a class passed in place of a name). The catalog and the size rows
+of this design are the data of a provider. A maker whose format is its own brings that format as a plugin beside its provider.
+
+**A cloud writes no provider again.** It returns the providers that exist with its own part on top, and says by name in which
+format it serves each of them (one cloud can serve one maker in that maker's own format and another in a format of its own). The two format bases already
+expose what a cloud replaces as methods of the class: `_url()` and `_headers()` in the Anthropic format; `_endpoint_url()`,
+`_auth_headers()`, `_authenticator()` and `_model_name()` in the OpenAI format. The Azure adapter of today (107 lines over the OpenAI
+base) is already this layer in all but name. A provider is created even where there is nothing to adapt: a maker served in one place
+only is a provider exposed through its cloud.
+
+**A provider has a home, and the home is not a cloud.** A maker that serves its own models has the address and the key variable of
+its API in its profile, as today, and the provider is called there when no cloud is named: `provider("anthropic")` needs no cloud
+and there is no cloud named after a maker; through a cloud the name is `cloud/provider` (`aws/anthropic`, Requirement 67.2). A cloud replaces the home's part (address, credentials, the name of the model) and
+nothing else. In the size table and in the catalog the home is a place like the others, with no cloud name. A provider with no home
+is reached only through a cloud.
+
+**What does not travel with a provider.** The models and the features a place offers differ from one place to another, and so do
+the names of the models. So the size table and the catalog stay keyed by the pair of provider and cloud, which is what the
+`platform` and `family` columns of this design are. The reading of the providers' documentation that supports this is recorded in
+open decision O86.
+
+**What this changes in the design above, and when.** Nothing now. When a cloud becomes a kind: the two format packages move to
+`models/plugins/formats/` and `format` becomes a kind (the class a plugin author imports from `<pkg>.models` does not move); `ProviderClient` splits the name of a
+provider into a cloud and a maker in place of a platform and a family; the catalog file of a platform becomes the file of a
+provider in a cloud; the Responses API of D122 belongs to the OpenAI format and reaches every cloud that serves it. Milestone 25 of
+the tasks holds this work and does not start before O86 is taken.
 
 ### Token counting and cost
 
