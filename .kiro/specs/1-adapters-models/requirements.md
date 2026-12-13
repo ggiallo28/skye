@@ -259,3 +259,14 @@ The `models` component holds the adapters for every model API kind — language 
 14. THE spec SHALL realize Requirement 59.13 of #[[file:.kiro/steering/10-requirements.md]].
 15. THE spec SHALL realize Requirement 59.12 of #[[file:.kiro/steering/10-requirements.md]].
 16. THE spec SHALL realize Requirement 60.1 of #[[file:.kiro/steering/10-requirements.md]].
+
+### Requirement 21: The four parts of the component
+
+**User Story:** As a maintainer, I want the component split into what every adapter needs, the wire formats, the providers and the clouds, each built only on the ones before it, so that a new maker is mostly data, a new place is a thin layer, and nothing about a maker is written twice.
+
+#### Acceptance Criteria
+
+1. THE spec SHALL honor decision D124 of #[[file:.kiro/steering/12-decisions.md]].
+2. THE spec SHALL honor decision D123 of #[[file:.kiro/steering/12-decisions.md]].
+3. THE spec SHALL realize Requirement 56.9 of #[[file:.kiro/steering/10-requirements.md]].
+4. THE spec SHALL realize Requirement 59.9 of #[[file:.kiro/steering/10-requirements.md]].

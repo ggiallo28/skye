@@ -239,6 +239,11 @@ Decision D121 (Requirements 64 to 67); the spec is `1-adapters-models`. Three pi
   nothing chosen at run time. The router is another problem (several targets for one request, chosen at each call, with state, one layer above): it is
   not accepted by `providers` and `models` does not know it (O83 holds what it may do with sizes later).
 - **The response.** `CompleteResponse` names the provider next to the model and lists the fits in `adjustments`.
+- **The four parts (D124).** `models` is built in four parts, each on the ones before it: `utilities` (what every adapter needs) and three kinds
+  of plugin: `plugins/formats` (how a request and an answer are written, registered by name), `plugins/providers` (the models of a maker,
+  mostly data that names its format) and `plugins/clouds` (where they are called: the providers that exist, returned with the part of the
+  cloud on top). Today the two formats are still in `models/utilities/` and the clouds are placeholders; the folders move once, when a cloud
+  becomes a kind (O86).
 
 ## Base contracts
 `base` holds the shapes every component shares. Message types: `SkyeMessage` with the role variants (`UserMessage`, `AssistantMessage`,

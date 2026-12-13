@@ -44,7 +44,7 @@ def tiny_png() -> str:
 
 
 def main() -> None:
-    client = skye.provider("bedrock/amazon", models=Size.SMALL, region="eu-west-1")
+    client = skye.provider("aws/amazon", models=Size.SMALL, region="eu-west-1")
     info = client.info(Size.SMALL)
     print(info.model, "reads images:", info.accepts("image"))
 
