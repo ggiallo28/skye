@@ -52,6 +52,30 @@ def test_the_folders_on_disk_are_the_implementations():
 
 
 @pytest.mark.parametrize("folder", FOLDERS)
+def test_a_built_in_is_reached_by_its_name_from_plugins(folder):
+    """``plugins`` shows the built-ins; ``engines`` and ``toolkits`` are the inner layout (D123)."""
+    door = importlib.import_module("skye.tools.plugins")
+    assert getattr(door, folder) is importlib.import_module(
+        f"skye.tools.{PACKAGE[folder]}.{folder}"
+    )
+
+
+def test_plugins_has_no_name_that_no_kind_has():
+    door = importlib.import_module("skye.tools.plugins")
+    with pytest.raises(AttributeError):
+        door.not_a_built_in  # noqa: B018
+
+
+def test_a_name_that_two_kinds_have_is_refused_and_both_are_named(monkeypatch):
+    """Nothing is chosen by the order of the kinds: the folder is then reached through its kind."""
+    door = importlib.import_module("skye.tools.plugins")
+    monkeypatch.setattr(engines, "IMPLEMENTATIONS", (*engines.IMPLEMENTATIONS, "files"))
+    with pytest.raises(AttributeError, match="engines and toolkits"):
+        door.files  # noqa: B018
+    assert door.toolkits.files is importlib.import_module("skye.tools.plugins.toolkits.files")
+
+
+@pytest.mark.parametrize("folder", FOLDERS)
 def test_a_folder_has_its_door_and_its_main_file(folder):
     files = {p.name for p in (FOLDER_ROOT[folder] / folder).iterdir() if p.is_file()}
     assert files == {"__init__.py", MAIN_FILE[folder]}
