@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="tools">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 158 V84"/><path d="M94 100 L110 80 L126 100"/><path d="M160 164 V62"/><path d="M144 78 L160 58 L176 78"/><path d="M210 158 V84"/><path d="M194 100 L210 80 L226 100"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">tools</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">updraft</text>
+<text x="902" y="118" textLength="238" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 2 · services</text>
+<text x="784" y="150" textLength="356" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">registry · functions · apis · mcp</text>
+</svg>

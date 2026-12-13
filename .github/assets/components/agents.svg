@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="agents">
+<rect width="1200" height="220" fill="#0b0d10"/>
+<g fill="none" stroke="#e8eaed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M160 110 a10 10 0 0 1 20 0 a25 25 0 0 1 -50 0 a40 40 0 0 1 80 0 a55 55 0 0 1 -110 0"/>
+</g>
+<text x="300" y="118" font-family="Menlo,Consolas,monospace" font-size="64" font-weight="700" fill="#ffffff">agents</text>
+<text x="302" y="160" font-family="Menlo,Consolas,monospace" font-size="24" font-style="italic" fill="#8b949e">cyclone</text>
+<text x="916" y="118" textLength="224" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="22" fill="#8b949e">layer 3 · runtime</text>
+<text x="924" y="150" textLength="216" lengthAdjust="spacingAndGlyphs" font-family="Menlo,Consolas,monospace" font-size="18" fill="#57606a">loop · react · hooks</text>
+</svg>

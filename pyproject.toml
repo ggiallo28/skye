@@ -183,7 +183,11 @@ exclude_lines = [
 # The distribution is `skyeai`; the import package is `skye`.
 packages = ["src/skye"]
 # The bundled templates are one archive in the wheel (hatch_build.py, task 24.7); the loose files stay in the repository and the sdist.
-exclude = ["src/skye/prompts/templates/**/*.skye"]
+exclude = ["src/skye/prompts/templates/**/*.skye", "src/skye/*/README.md"]
+
+# The README of each component folder is a map for someone reading the code: it stays in the repository, not in the wheel or the sdist.
+[tool.hatch.build.targets.sdist]
+exclude = ["src/skye/*/README.md", ".github/assets/components"]
 
 [tool.hatch.build.targets.wheel.hooks.custom]
 path = "scripts/hatch_build.py"
