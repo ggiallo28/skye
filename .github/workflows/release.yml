@@ -1,9 +1,13 @@
 name: release
 
 # Publishes skyeai to PyPI when a version tag (v*) is pushed.
-# Builds, tests the wheel (unit and integration tests against the installed wheel, and the installed `skye` command), then publishes.
-# Needs the repository secret PYPI_API_TOKEN (Settings > Secrets and variables > Actions).
-# Until the secret is set, the publish step fails and nothing is uploaded.
+# Builds, tests the wheel (unit and integration tests against the installed wheel, and the installed `skye` command), attests
+# where the files were built, then publishes.
+# Publishing uses PyPI Trusted Publishing (OpenID Connect): no token is stored in the repository. PyPI must list this repository,
+# this workflow (release.yml) and the environment `pypi` as a trusted publisher of skyeai (pypi.org > skyeai > Settings >
+# Publishing); until it does, the publish step fails and nothing is uploaded.
+# Two attestations tie the files to this repository and this run: a GitHub one (`gh attestation verify <file> -R ggiallo28/skye`)
+# and the PEP 740 one that PyPI shows next to each file.
 
 on:
   push:
@@ -16,6 +20,11 @@ jobs:
   publish:
     name: build and publish
     runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write      # Trusted Publishing and the signing of the attestations
+      attestations: write  # the GitHub attestation of the built files
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
@@ -45,7 +54,11 @@ jobs:
           .venv/bin/skye prompt list > /dev/null
           .venv/bin/skye plugins
           .venv/bin/skye plugins --format json > /dev/null
+      - name: Attest where the files were built
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
       - name: Publish to PyPI
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-        run: uv publish
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
