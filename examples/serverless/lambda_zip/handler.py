@@ -11,7 +11,7 @@ import skye
 from skye import UserMessage
 
 CLIENT = skye.provider("bedrock", region=os.environ.get("AWS_REGION", "us-east-1"))  # Lambda sets AWS_REGION
-MODEL = os.environ.get("MODEL_ID", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+MODEL = os.environ.get("MODEL_ID", "us.anthropic.claude-sonnet-4-6")
 
 
 def handler(event: dict, context: object = None) -> dict:

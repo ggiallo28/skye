@@ -27,17 +27,30 @@ between minor versions. Each component has a spec in the repository (`.kiro/spec
 |---|---|
 | `prompts` | Rendering, few-shot examples (as text or as messages), `.skye` prompts with shared parts, six bundled prompts (extraction, code generation, summarization, explanation, question answering and a ReAct agent) and a gallery of 26 more to copy, and `render_parts` work; audio, video and files in a prompt wait for the typed content blocks of `base` (only images are attached today) |
 
+## Focus
+
+The focus is `models`, `router` and `tools`: one small client you can audit. In `models`, naming a model by its size and fitting
+the parameters to each model (decision D121) is specified and waits for the feedback of the first users before it is built.
+
 ## Planned
 
 These components have a design and a spec but no released code. They are not part of the API yet.
 
 | Component | What it will do |
 |---|---|
-| `agents` | One agent loop, `AgentLoop`, with a hook before and after each operation, and the built-in agent `REACT`; streaming checks at checkpoints; suspend and resume across Lambda invocations; an infinite-context mode and tools written by the agent. See [Agents (preview)](../concepts/agents-preview.md). |
 | `memory` | Conversation and long-term memory (episodic, semantic, procedural, persona, working) behind one Port, with a vector store (Valkey, pgvector) |
 | `guard` | Safety filters and pre-flight checks the runtime uses through a Port |
 | `policy` | A policy engine in pure Python: `permit` and `forbid` over principal, action and resource, guarding tools, models and memory |
 | `observe` | Events, logs, metrics and traces behind Ports, for any observability stack |
+
+## On hold until someone asks
+
+These are specified too, and no work goes into them until a user needs them. If you do, say so in
+[Discussions](https://github.com/ggiallo28/skye/discussions).
+
+| Component | What it would do |
+|---|---|
+| `agents` | One agent loop, `AgentLoop`, with a hook before and after each operation, and the built-in agent `REACT`; streaming checks at checkpoints; suspend and resume across Lambda invocations; an infinite-context mode and tools written by the agent. See [Agents (preview)](../concepts/agents-preview.md). |
 | `gateway` | An MCP endpoint over a shared catalogue of tools, with a toolset per operation chosen by hybrid search or a decision model |
 | `teams` | Several units (models, agents, flows, teams) toward one objective |
 | `flows` | Steps with conditions, parallel branches, bounded loops, retries and timeouts, written in `.skye` |

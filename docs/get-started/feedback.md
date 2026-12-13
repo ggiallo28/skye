@@ -50,7 +50,8 @@ Remove API keys and other secrets from anything you paste.
 
 ## What is not there yet
 
-These are specified and have no released code, so they are not part of the paths above: agents, memory, safety filters
-(`guard`), policies, observability, the tool gateway, teams and flows; and, in `models`, naming a model by its size instead of
-its id. Their examples are in `examples/` under the planned folders and say so. The state of each is in
-[Status and roadmap](../project/roadmap.md); an opinion on what should come first is welcome too.
+These are specified and have no released code, so they are not part of the paths above. Memory, safety filters (`guard`),
+policies and observability are planned. Agents, teams, flows and the tool gateway are on hold until someone asks for them: if you
+need one, that is exactly the feedback we want. In `models`, naming a model by its size instead of its id is specified and waits
+for your opinion: its five examples are in `examples/models/`, marked as planned. The state of each is in
+[Status and roadmap](../project/roadmap.md).

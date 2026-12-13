@@ -5,9 +5,10 @@ status: current
 
 # Skye
 
-**A Python library for LLM applications, built for serverless.** Skye calls every major model provider through built-in
-adapters written on the standard library, routes requests across models with fallbacks, and describes routers and prompts in one
-small language, `.skye`. `pip install skyeai` installs no third-party package, so a Lambda function starts fast and stays small.
+**An auditable LLM client, built for serverless.** Skye calls OpenAI, Anthropic, Bedrock, Azure OpenAI and Google through
+adapters written on the standard library, and routes requests across them with fallbacks. `pip install skyeai` installs no
+third-party package: the code that holds your API keys is all in one package, small enough to read, and each release carries a
+provenance attestation that ties it to this repository. The same smallness keeps a Lambda function fast and light.
 
 [Get started](get-started/index.md){ .md-button .md-button--primary }
 [See the guides](guides/index.md){ .md-button }
@@ -51,7 +52,7 @@ import skye
 from skye import UserMessage
 
 client = skye.provider("bedrock", region="us-east-1")  # AWS credentials from the environment, a profile or a role
-response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-5-20250929-v1:0")
+response = client.complete(messages=[UserMessage(content="Hello!")], model="us.anthropic.claude-sonnet-4-6")
 print(response.content)
 ```
 

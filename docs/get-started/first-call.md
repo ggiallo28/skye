@@ -27,7 +27,7 @@ client = skye.provider("bedrock", region="us-east-1")  # AWS credentials from th
 
 response = client.complete(
     messages=[UserMessage(content="What is the capital of France?")],
-    model="us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    model="us.anthropic.claude-sonnet-4-6",
     temperature=0.7,
     max_tokens=100,
 )

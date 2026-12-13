@@ -23,10 +23,11 @@ second part shows the interface of components that are specified and not release
 12. `examples/prompts/`: `.skye` prompts: roles and history, control flow, few-shot turns, output formats, the bundled prompts and a gallery of 26 prompts to copy, validation, shared parts, rendered offline
 13. `examples/plugins/`: add an integration with `skye.Plugins()` and a decorator, or by an installed package with an entry point
 
-### Planned (specified, no released code yet)
+### Planned or on hold (specified, no released code yet)
 
-These show the intended interface, so that you can say what you think of it before it is built; the state of each is in
-[Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
+These show the intended interface, so that you can say what you think of it before it is built. Memory, safety filters,
+authorization and telemetry are planned; agents, teams, flows and the gateway are on hold until someone asks for them. The state
+of each is in [Status and roadmap](https://skye.readthedocs.io/en/latest/project/roadmap/).
 
 14. `examples/memory/`: conversation memory
 15. `examples/agents/`: agents and hooks
