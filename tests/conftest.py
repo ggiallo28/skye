@@ -3,6 +3,9 @@
 ``skye.load_config`` applies the log levels it reads (D106), and an example run in-process (``examples/basic/configuration.py``
 sets ``log_level`` to ``ERROR``) leaves the ``skye`` logger at that level. A later test that reads log records through
 ``caplog`` would then miss the INFO and DEBUG ones, so each test gets the logger levels back as it found them.
+
+The AWS credential chain reads ``~/.aws`` and ``AWS_PROFILE`` like the AWS CLI, so no test sees the files or the profile of the
+machine it runs on.
 """
 
 from __future__ import annotations
@@ -11,6 +14,14 @@ import logging
 from collections.abc import Iterator
 
 import pytest
+
+
+@pytest.fixture(autouse=True)
+def _no_aws_files_of_the_machine(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:
+    empty = tmp_path_factory.getbasetemp() / "no-aws"
+    monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", str(empty / "credentials"))
+    monkeypatch.setenv("AWS_CONFIG_FILE", str(empty / "config"))
+    monkeypatch.delenv("AWS_PROFILE", raising=False)
 
 
 @pytest.fixture(autouse=True)

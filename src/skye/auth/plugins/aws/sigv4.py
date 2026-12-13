@@ -57,10 +57,14 @@ def sign_request(
     names = sorted(signed)
     canonical_headers = "".join(f"{n}:{signed[n]}\n" for n in names)
     signed_headers = ";".join(names)
+    # Every service but S3 encodes the path of the URL once more in the canonical request: a
+    # model id sent as `v1%3A0` is signed as `v1%253A0`. S3 signs the path as it is sent.
+    path = parts.path or "/"
+    canonical_path = quote(path, safe="/-_.~" + ("%" if service == "s3" else ""))
     canonical_request = "\n".join(
         [
             method.upper(),
-            quote(parts.path or "/", safe="/-_.~%"),
+            canonical_path,
             _canonical_query(parts.query),
             canonical_headers,
             signed_headers,

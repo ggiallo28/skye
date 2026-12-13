@@ -55,6 +55,33 @@ class TestSigV4:
         assert out["x-amz-security-token"] == "T"
         assert "x-amz-security-token" in out["Authorization"]
 
+    @pytest.mark.parametrize(
+        "url",
+        [
+            # a model id with a colon, sent encoded once: AWS signs the path encoded twice (v1%253A0)
+            "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-sonnet-4-5-20250929-v1%3A0/converse",
+            "https://bedrock-runtime.us-east-1.amazonaws.com/model/us.anthropic.claude-haiku-5-5/converse",
+            "https://bedrock-runtime.us-east-1.amazonaws.com/model/arn%3Aaws%3Abedrock%3Aus-east-1%3A1%3Ax%2Fy/converse-stream",
+        ],
+    )
+    def test_the_signature_is_the_one_botocore_computes(self, url):
+        pytest.importorskip("botocore")
+        from botocore.auth import SigV4Auth
+        from botocore.awsrequest import AWSRequest
+        from botocore.credentials import Credentials
+
+        body = b'{"messages": []}'
+        headers = {"Content-Type": "application/json"}
+        request = AWSRequest(method="POST", url=url, data=body, headers=dict(headers))
+        SigV4Auth(Credentials("AK", "SK", "TOK"), "bedrock", "us-east-1").add_auth(request)
+        # botocore reads the clock itself: sign at the same instant
+        now = dt.datetime.strptime(request.headers["X-Amz-Date"], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+        ours = sign_request(
+            "POST", url, region="us-east-1", service="bedrock", access_key="AK", secret_key="SK",
+            session_token="TOK", headers=headers, payload=body, now=now,
+        )
+        assert ours["Authorization"] == request.headers["Authorization"]
+
 
 class TestRetry:
     def test_max_three_attempts(self):

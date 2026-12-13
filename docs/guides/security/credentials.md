@@ -106,8 +106,8 @@ The [`skye.auth`](../../reference/api/auth.md) package implements it for the doc
     `AZURE_CLIENT_CERTIFICATE_PATH`, then a managed identity (`IDENTITY_ENDPOINT`), then the `az login` cache.
 
 The AWS credential chain, in order: explicit keys, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, web identity
-(`AWS_ROLE_ARN` with `AWS_WEB_IDENTITY_TOKEN_FILE`), the named profile, the ECS container endpoint, then the EC2 instance metadata
-(IMDSv2). Google tries an access token in the environment, `GOOGLE_API_KEY`, the file named by `GOOGLE_APPLICATION_CREDENTIALS`, the
+(`AWS_ROLE_ARN` with `AWS_WEB_IDENTITY_TOKEN_FILE`), the profile (the `profile_name` you pass, else `AWS_PROFILE`, else the
+profile `default` when it exists, as the AWS CLI does), the ECS container endpoint, then the EC2 instance metadata (IMDSv2). Google tries an access token in the environment, `GOOGLE_API_KEY`, the file named by `GOOGLE_APPLICATION_CREDENTIALS`, the
 gcloud application-default file, then the metadata server.
 
 ## Sign AWS requests with SigV4

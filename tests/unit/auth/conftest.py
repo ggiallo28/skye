@@ -12,6 +12,12 @@ from typing import Any
 import pytest
 
 
+@pytest.fixture(autouse=True)
+def _home_without_aws_files(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A test that passes its own ``env`` still reads ``~/.aws``: make it an empty folder."""
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+
+
 @dataclass
 class Seen:
     method: str

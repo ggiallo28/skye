@@ -104,3 +104,45 @@ def test_nothing_found_raises():
     with patch("skye.base.http.send_bytes", side_effect=OSError("no route")):
         with pytest.raises(ConfigurationError, match="No AWS credentials"):
             aws.CredentialProvider(env={}).get()
+
+
+def test_aws_profile_variable_names_the_profile(tmp_path):
+    f = tmp_path / "credentials"
+    f.write_text("[dev]\naws_access_key_id = PK\naws_secret_access_key = PS\n")
+    env = {"AWS_SHARED_CREDENTIALS_FILE": str(f), "AWS_PROFILE": "dev"}
+    assert aws.CredentialProvider(env=env).get().access_key == "PK"
+
+
+def test_a_profile_passed_wins_over_aws_profile(tmp_path):
+    f = tmp_path / "credentials"
+    f.write_text("[dev]\naws_access_key_id = PK\naws_secret_access_key = PS\n[prod]\naws_access_key_id = QK\naws_secret_access_key = QS\n")
+    env = {"AWS_SHARED_CREDENTIALS_FILE": str(f), "AWS_PROFILE": "dev"}
+    assert aws.CredentialProvider(profile_name="prod", env=env).get().access_key == "QK"
+
+
+def test_a_missing_aws_profile_is_an_error(tmp_path):
+    env = {"AWS_SHARED_CREDENTIALS_FILE": str(tmp_path / "none"), "AWS_CONFIG_FILE": str(tmp_path / "none"), "AWS_PROFILE": "gone"}
+    with pytest.raises(ConfigurationError, match="'gone'"):
+        aws.CredentialProvider(env=env).get()
+
+
+def test_the_default_profile_is_used_when_none_is_named(tmp_path):
+    f = tmp_path / "credentials"
+    f.write_text("[default]\naws_access_key_id = DK\naws_secret_access_key = DS\n")
+    assert aws.CredentialProvider(env={"AWS_SHARED_CREDENTIALS_FILE": str(f)}).get().access_key == "DK"
+
+
+def test_environment_keys_win_over_the_default_profile(tmp_path):
+    f = tmp_path / "credentials"
+    f.write_text("[default]\naws_access_key_id = DK\naws_secret_access_key = DS\n")
+    env = {"AWS_SHARED_CREDENTIALS_FILE": str(f), "AWS_ACCESS_KEY_ID": "E", "AWS_SECRET_ACCESS_KEY": "F"}
+    assert aws.CredentialProvider(env=env).get().access_key == "E"
+
+
+def test_no_credentials_names_every_way_to_give_them(tmp_path):
+    env = {"AWS_SHARED_CREDENTIALS_FILE": str(tmp_path / "none"), "AWS_CONFIG_FILE": str(tmp_path / "none")}
+    with patch.object(aws, "_imds_credentials", return_value=None):
+        with pytest.raises(ConfigurationError) as raised:
+            aws.CredentialProvider(env=env).get()
+    for way in ("profile_name", "AWS_PROFILE", "AWS_ACCESS_KEY_ID", "default profile"):
+        assert way in str(raised.value)
