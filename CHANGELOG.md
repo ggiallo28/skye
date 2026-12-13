@@ -3,17 +3,25 @@
 All notable changes to Skye are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-13
+
 ### Added
+
+- [Try Skye and tell us](https://skye.readthedocs.io/en/latest/get-started/feedback/): three paths of about ten minutes each (a first call, a router with a fallback, a `.skye` file), the questions we would like answered, and a feedback form among the issue forms. The README links it.
 - A "How it compares" table in the README with the dependencies, installed size and import time of Skye, LiteLLM and LangChain, and `scripts/compare_footprint.py` to repeat the measure.
-- `keywords` in the package metadata, for the search on PyPI.
+- Issue forms (bug report, feature request, feedback), a pull request template and a link to Discussions.
 - A security policy (`SECURITY.md`): report a vulnerability privately through GitHub Security Advisories.
+- `keywords` in the package metadata, for the search on PyPI.
+- Five examples of the planned model sizes (decision D121) in `examples/models/`, marked as planned: they fail until the interface is built.
+
 ### Changed
+
+- The built-in providers, MCP clients and toolkits are laid out by kind inside `plugins` (`models/plugins/providers/`, `tools/plugins/engines/`, `tools/plugins/toolkits/`). The public names and the registered names do not change, and a built-in is still reached by its own name from `plugins`: `from skye.models.plugins import openai`, `from skye.tools.plugins import files, skyemcp`. Two things change for code that used the inner paths: `skye.tools.engines` is gone (its clients are in `skye.tools.plugins`), and a dotted module import needs the full path (`import skye.tools.plugins.toolkits.files`).
+- The lowest versions the extras accept went up: `tokens` needs `tiktoken>=0.14.0`, `redis` needs `redis>=8.2.0`, `mcp` needs `fastmcp-slim[client]>=4.2.8`, `aws` needs `boto3>=1.44.13`.
+- The examples index separates what works today from the components that are specified and not released yet.
 - One description for the package on PyPI and for the README.
 - The Quick start and the first-call page use a Bedrock model.
-
-### Changed
-
-- The built-in providers, MCP clients and toolkits moved one folder down, by kind: `skye.models.plugins.providers.<name>`, `skye.tools.plugins.engines.<name>` and `skye.tools.plugins.toolkits.<name>` (they were `skye.models.plugins.<name>`, `skye.tools.engines.<name>` and `skye.tools.plugins.<name>`). The public names and the registered names do not change; only code that imported these internal paths is affected.
 
 ## [0.3.1] - 2026-11-13
 
