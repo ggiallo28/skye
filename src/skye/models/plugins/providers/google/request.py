@@ -101,7 +101,9 @@ def transform_request(
     system_parts = [p for m in transformed if m["role"] == "system" for p in m["parts"]]
     contents = [m for m in transformed if m["role"] != "system"]
 
-    generation_config: dict[str, Any] = {"temperature": request.temperature}
+    generation_config: dict[str, Any] = {}
+    if request.temperature is not None:
+        generation_config["temperature"] = request.temperature
     google_request: dict[str, Any] = {
         "model": request.model,
         "contents": contents,
@@ -121,7 +123,7 @@ def transform_request(
 
     if request.max_tokens:
         generation_config["maxOutputTokens"] = request.max_tokens
-    if request.top_p:
+    if request.top_p is not None:
         generation_config["topP"] = request.top_p
     if request.stop:
         generation_config["stopSequences"] = request.stop

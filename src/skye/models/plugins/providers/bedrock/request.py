@@ -126,8 +126,10 @@ def transform_request(
     bedrock_request: dict[str, Any] = {
         "modelId": request.model,
         "messages": [m for m in messages if m["role"] != "system"],
-        "inferenceConfig": {"temperature": request.temperature},
+        "inferenceConfig": {},
     }
+    if request.temperature is not None:
+        bedrock_request["inferenceConfig"]["temperature"] = request.temperature
 
     # Claude models take the schema natively (``outputConfig.textFormat``, below). Other Converse
     # models
@@ -142,7 +144,7 @@ def transform_request(
     if request.max_tokens:
         bedrock_request["inferenceConfig"]["maxTokens"] = request.max_tokens
 
-    if request.top_p:
+    if request.top_p is not None:
         bedrock_request["inferenceConfig"]["topP"] = request.top_p
 
     if request.stop:

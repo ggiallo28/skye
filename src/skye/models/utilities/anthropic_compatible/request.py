@@ -103,9 +103,10 @@ def transform_request(
     anthropic_request: dict[str, Any] = {
         "model": request.model,
         "messages": anthropic_messages,
-        "temperature": request.temperature,
         "stream": request.stream,
     }
+    if request.temperature is not None:
+        anthropic_request["temperature"] = request.temperature
 
     # Add system message if present
     if system:
@@ -117,7 +118,7 @@ def transform_request(
         # Anthropic requires max_tokens, set a default
         anthropic_request["max_tokens"] = 4096
 
-    if request.top_p:
+    if request.top_p is not None:
         anthropic_request["top_p"] = request.top_p
 
     if request.stop:

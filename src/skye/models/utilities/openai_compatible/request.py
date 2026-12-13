@@ -73,14 +73,15 @@ def transform_request(
     openai_request: dict[str, Any] = {
         "model": provider._model_name(request),
         "messages": provider._transform_messages(request.messages),
-        "temperature": request.temperature,
         "stream": request.stream,
     }
+    if request.temperature is not None:
+        openai_request["temperature"] = request.temperature
 
     if request.max_tokens:
         openai_request["max_tokens"] = request.max_tokens
 
-    if request.top_p:
+    if request.top_p is not None:
         openai_request["top_p"] = request.top_p
 
     if request.stop:

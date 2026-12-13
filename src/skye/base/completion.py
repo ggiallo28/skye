@@ -132,9 +132,10 @@ class CompleteRequest(Validated):
         prompt: Prompt template name (requires skyeai[prompts]).
         prompt_variables: Variables for prompt template rendering.
         model: Model identifier (e.g., 'gpt-4', 'claude-3-sonnet').
-        temperature: Sampling temperature (0.0-2.0). Higher values make output more random.
+        temperature: Sampling temperature (0.0-2.0). Higher values make output more random. Sent only
+            when given: left out, the model uses its own default (recent models refuse some values).
         max_tokens: Maximum number of tokens to generate.
-        top_p: Nucleus sampling parameter (0.0-1.0).
+        top_p: Nucleus sampling parameter (0.0-1.0). Sent only when given, like ``temperature``.
         stop: List of sequences that will stop generation.
         stream: Whether to stream the response.
         capabilities: The capabilities available to the model: a list of capabilities, or a
@@ -198,9 +199,9 @@ class CompleteRequest(Validated):
     prompt_variables: dict[str, Any] = field(default_factory=dict)
 
     model: str
-    temperature: float = field(default=0.7, ge=0.0, le=2.0)
+    temperature: float | None = field(default=None, ge=0.0, le=2.0)
     max_tokens: int | None = field(default=None, gt=0)
-    top_p: float = field(default=1.0, ge=0.0, le=1.0)
+    top_p: float | None = field(default=None, ge=0.0, le=1.0)
     stop: list[str] | None = None
     stream: bool = False
     # Capabilities can be provided as:
