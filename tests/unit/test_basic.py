@@ -20,3 +20,12 @@ def test_import_providers():
     import skye.models
 
     assert skye.models is not None
+
+
+def test_a_warning_of_skye_prints_nothing_when_the_application_configured_no_logging():
+    import subprocess
+    import sys
+
+    code = "import logging, skye; logging.getLogger('skye.models').warning('model invocation')"
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert done.stderr == ""
