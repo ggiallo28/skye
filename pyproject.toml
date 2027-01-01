@@ -113,7 +113,7 @@ dev = [
     "openai>=1.0",
     "anthropic>=0.25",
     "boto3>=1.44.13",
-    "google-cloud-aiplatform>=1.38",
+    "google-cloud-aiplatform>=2.13.0",
     "fastmcp>=2.0",
     # The library of the optional extra `auth`, so that its RS256 tests run in CI, which syncs without extras.
     # It used to arrive through google-cloud-aiplatform; the 2.x major no longer pulls it.
