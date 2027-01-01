@@ -107,7 +107,7 @@ dev = [
     "types-requests>=2.31",
     "responses>=0.23",
     "requests>=2.31",
-    "httpx>=0.24",
+    "httpx>=0.29.0",
     # Official vendor SDKs + fastmcp: differential-test validation oracles only (Requirement 14).
     # This dev group is the single validation home: never a runtime dependency (Requirement 20).
     "openai>=1.0",
