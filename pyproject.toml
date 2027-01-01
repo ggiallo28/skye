@@ -110,7 +110,7 @@ dev = [
     "httpx>=0.24",
     # Official vendor SDKs + fastmcp: differential-test validation oracles only (Requirement 14).
     # This dev group is the single validation home: never a runtime dependency (Requirement 20).
-    "openai>=1.0",
+    "openai>=3.76.1",
     "anthropic>=0.25",
     "boto3>=1.44.13",
     "google-cloud-aiplatform>=1.38",
